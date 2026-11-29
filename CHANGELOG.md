@@ -30,6 +30,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Backported `DeclarationFinder` to pre-2.3.20, with convenience *properties* `finderForBuiltins` and `finderForSource`,
   and compatibility methods `finderForBuiltinsCompat` and `finderForSourceCompat` that closely match the API (#108)
     - This does not backport the IC semantics, though. #141 tracks such future work
+- `FirAnnotation.get*Argument` contextual overloads pre-2.4.0 (#120):
+    - `getBooleanArgument`
+    - `getStringArgument`
+    - `getStringArrayArgument`
+    - `getKClassArgument`
 
 ### Fixed
 

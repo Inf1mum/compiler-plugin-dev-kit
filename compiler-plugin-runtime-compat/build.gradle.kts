@@ -28,6 +28,7 @@ pluginDevKit {
         testAgainst(it, forIde = false)
     }
     versionHierarchy {
+        pre("2.4.0-dev-1126", "preSessionlessAnnotationUtils")
         pre("2.3.20-dev-5117", "preDeclarationFinder")
         preDev(2, 3, 20, "preIrAnnotationAndFirNamedFunction")
         preDev(2, 3, "preSymbolUtils")
