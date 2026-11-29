@@ -39,6 +39,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `AbstractSourceElementPositioningStrategy`, `SourceElementPositioningStrategy` and
   `SourceElementPositioningStrategies`, and backports of the new names `PositioningStrategyKind` and
   `PositioningStrategyKinds` (#130).
+- `IrDiagnosticReporter.atCompat` with a `sourceElement` parameter (#133)
+- An `IrDiagnosticContext` alias in `org.jetbrains.kotlin.compiler.plugin.devkit`, resolving to
+  `KtDiagnosticReporterWithContext.DiagnosticContextImpl` pre-2.4.0, and `IrDiagnosticReporter.IrDiagnosticContext` in
+  2.4.0+
 
 ### Fixed
 

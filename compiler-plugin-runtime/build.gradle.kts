@@ -35,6 +35,19 @@ pluginDevKit {
         testAgainst(it, forIde = false)
     }
     versionHierarchy {
+        val irDiagnosticReporterAtWithoutSourceElementVersion =
+            KotlinToolingVersion("2.5.0-dev-6921")
+        val irDiagnosticReporterAtVersion = KotlinToolingVersion("2.5.0-dev-9346")
+        pre(irDiagnosticReporterAtWithoutSourceElementVersion, "preIrDiagnosticReporterAt")
+        groupVersions("irDiagnosticReporterAtWithoutSourceElement") {
+            it in
+                irDiagnosticReporterAtWithoutSourceElementVersion..<irDiagnosticReporterAtVersion ||
+                it == KotlinToolingVersion("2.5.0-Beta1")
+        }
+        groupVersions("postIrDiagnosticReporterAt") {
+            it >= irDiagnosticReporterAtVersion && it != KotlinToolingVersion("2.5.0-Beta1")
+        }
+
         post("2.5.0-dev-5651", "postFakeElementMember")
         groupVersions("preFakeElementMember") {
             it.toKotlinVersion() >= KotlinVersion(2, 3) &&

@@ -29,6 +29,7 @@ pluginDevKit {
     }
     versionHierarchy {
         split("2.5.20-dev-6566", "PositioningStrategyKind")
+        split("2.4.0-dev-2491", "IrDiagnosticContext")
         pre("2.4.0-dev-1126", "preSessionlessAnnotationUtils")
         pre("2.3.20-dev-5117", "preDeclarationFinder")
         preDev(2, 3, 20, "preIrAnnotationAndFirNamedFunction")
