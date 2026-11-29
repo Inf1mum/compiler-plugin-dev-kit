@@ -35,6 +35,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
     - `getStringArgument`
     - `getStringArrayArgument`
     - `getKClassArgument`
+- Compatibility typealiases for positioning strategy classes that were renamed in `2.5.20-dev-6566`:
+  `AbstractSourceElementPositioningStrategy`, `SourceElementPositioningStrategy` and
+  `SourceElementPositioningStrategies`, and backports of the new names `PositioningStrategyKind` and
+  `PositioningStrategyKinds` (#130).
 
 ### Fixed
 
