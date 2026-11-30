@@ -50,6 +50,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Forward-ported `psiType` declarations to post-`2.5.20-dev-5653`, with apt deprecations:
     - `KtDiagnosticFactory<n>`
     - `DiagnosticFactory<n>DelegateProvider`
+- Backported `MessageCollectorAccess` so it can be used for opt-ins on all versions (#104)
 
 ### Fixed
 
