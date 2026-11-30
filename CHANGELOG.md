@@ -52,6 +52,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
     - `DiagnosticFactory<n>DelegateProvider`
 - Backported `MessageCollectorAccess` so it can be used for opt-ins on all versions (#104)
 - Backported `withSession`
+- `delegatingDiagnosticReporter` for filtering or modifying diagnostics across versions
 
 ### Fixed
 

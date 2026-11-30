@@ -56,6 +56,15 @@ pluginDevKit {
                 it < KotlinToolingVersion("2.5.0-dev-5651")
         }
         split("2.4.20-dev-2793", "PluginGeneratedCustom")
+
+        val hasWarningsForWErrorVersion = KotlinToolingVersion("2.4.0-dev-4697")
+        val hasErrorsVersion = KotlinVersion(2, 3, 20)
+        post(hasWarningsForWErrorVersion, "postHasWarningsForWError")
+        groupVersions("preHasWarningsForWError") {
+            it < hasWarningsForWErrorVersion && it.toKotlinVersion() >= hasErrorsVersion
+        }
+        pre("2.3.20-dev-1309", "preHasErrors")
+
         split("2.3.20-dev-5117", "DeclarationFinder")
         splitDev(2, 3, "KtSourceElementOffsetStrategy")
     }
