@@ -31,6 +31,7 @@ pluginDevKit {
         split("2.5.20-dev-6566", "PositioningStrategyKind")
         pre("2.4.20-dev-2942", "preMessageCollectorAccess")
         split("2.4.0-dev-2491", "IrDiagnosticContext")
+        pre("2.4.0-dev-1193", "preWithSession")
         pre("2.4.0-dev-1126", "preSessionlessAnnotationUtils")
         pre("2.3.20-dev-5117", "preDeclarationFinder")
         preDev(2, 3, 20, "preIrAnnotationAndFirNamedFunction")
