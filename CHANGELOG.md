@@ -43,6 +43,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - An `IrDiagnosticContext` alias in `org.jetbrains.kotlin.compiler.plugin.devkit`, resolving to
   `KtDiagnosticReporterWithContext.DiagnosticContextImpl` pre-2.4.0, and `IrDiagnosticReporter.IrDiagnosticContext` in
   2.4.0+
+- Backported `psiType`-less declarations to pre-`2.5.20-dev-5653`:
+    - `KtDiagnosticFactory<n>`
+    - `warning<n>` and `error<n>` (`strongWarning<n>` to come in #140)
+    - `DiagnosticFactory<n>DelegateProvider`
+- Forward-ported `psiType` declarations to post-`2.5.20-dev-5653`, with apt deprecations:
+    - `KtDiagnosticFactory<n>`
+    - `DiagnosticFactory<n>DelegateProvider`
 
 ### Fixed
 
