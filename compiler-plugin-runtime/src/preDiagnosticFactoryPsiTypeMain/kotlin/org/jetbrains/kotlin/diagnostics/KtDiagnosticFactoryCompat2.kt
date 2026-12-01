@@ -1,7 +1,7 @@
 package org.jetbrains.kotlin.diagnostics
 
-import com.intellij.psi.PsiElement
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
+import org.jetbrains.kotlin.psi.KtElement
 
 public fun KtDiagnosticFactory0(
     name: String,
@@ -13,7 +13,7 @@ public fun KtDiagnosticFactory0(
         name,
         severity,
         defaultPositioningStrategy,
-        PsiElement::class,
+        KtElement::class,
         rendererFactory,
     )
 
@@ -27,7 +27,7 @@ public fun <A> KtDiagnosticFactory1(
         name,
         severity,
         defaultPositioningStrategy,
-        PsiElement::class,
+        KtElement::class,
         rendererFactory,
     )
 
@@ -41,7 +41,7 @@ public fun <A, B> KtDiagnosticFactory2(
         name,
         severity,
         defaultPositioningStrategy,
-        PsiElement::class,
+        KtElement::class,
         rendererFactory,
     )
 
@@ -55,7 +55,7 @@ public fun <A, B, C> KtDiagnosticFactory3(
         name,
         severity,
         defaultPositioningStrategy,
-        PsiElement::class,
+        KtElement::class,
         rendererFactory,
     )
 
@@ -69,6 +69,6 @@ public fun <A, B, C, D> KtDiagnosticFactory4(
         name,
         severity,
         defaultPositioningStrategy,
-        PsiElement::class,
+        KtElement::class,
         rendererFactory,
     )
