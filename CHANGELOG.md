@@ -53,6 +53,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Backported `MessageCollectorAccess` (#104) and `ClassIdBasedLocality` so they can be used for opt-ins on all versions
 - Backported `withSession`
 - `delegatingDiagnosticReporter` for filtering or modifying diagnostics across versions
+- Compatibility typealiases for `ConeTypeParameterLookupTag`, and `ConeTypeParameterLookupTag.symbolCompat` for its
+  `symbol` property
 
 ### Fixed
 

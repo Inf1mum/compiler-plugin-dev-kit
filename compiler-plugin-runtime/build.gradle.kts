@@ -55,6 +55,7 @@ pluginDevKit {
             it.toKotlinVersion() >= KotlinVersion(2, 3) &&
                 it < KotlinToolingVersion("2.5.0-dev-5651")
         }
+        split("2.5.0-dev-1109", "ConeTypeParameterRefactor")
         split("2.4.20-dev-2793", "PluginGeneratedCustom")
 
         val hasWarningsForWErrorVersion = KotlinToolingVersion("2.4.0-dev-4697")
