@@ -30,6 +30,7 @@ pluginDevKit {
     }
 
     versionHierarchy {
+        pre("2.4.20-dev-5744", "preTestInfrastructureException")
         pre("2.4.20-dev-1633", "preTestFailureSuppressor")
         pre("2.4.20-dev-65", "preSetupJvmPipelineSteps")
         splitDev(2, 4, 20, "NonGroupingStageTestConfigurationBuilder")

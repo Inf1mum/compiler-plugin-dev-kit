@@ -6,7 +6,6 @@
 package org.jetbrains.kotlin.compiler.plugin.devkit.handlers
 
 import org.jetbrains.kotlin.compiler.plugin.devkit.TestDumpDirectives
-import org.jetbrains.kotlin.compiler.plugin.devkit.TestInfrastructureException
 import org.jetbrains.kotlin.compiler.plugin.devkit.assertEqualsToDump
 import org.jetbrains.kotlin.compiler.plugin.devkit.findClassCompat
 import org.jetbrains.kotlin.compiler.plugin.devkit.irBuiltInsCompat
@@ -18,6 +17,7 @@ import org.jetbrains.kotlin.ir.util.DumpIrTreeOptions.FlagsFilter
 import org.jetbrains.kotlin.ir.util.DumpIrTreeVisitor
 import org.jetbrains.kotlin.ir.util.dumpTreesFromLineNumber
 import org.jetbrains.kotlin.name.ClassId
+import org.jetbrains.kotlin.test.TestInfrastructureException
 import org.jetbrains.kotlin.test.backend.handlers.AbstractIrHandler
 import org.jetbrains.kotlin.test.backend.handlers.IrTextDumpHandler.Companion.DUMP_EXTENSION
 import org.jetbrains.kotlin.test.backend.handlers.IrTextDumpHandler.Companion.groupWithTestFiles

@@ -94,6 +94,15 @@ public expect fun TestConfigurationBuilder.setupJvmPipelineSteps(parser: FirPars
  * Use it instead of [check]/[error] for asserting test-infrastructure invariants when the resulting
  * failure could be processed by failure suppressors.
  */
+@Deprecated(
+    "Use the real TestInfrastructureException instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "TestInfrastructureException(message, cause)",
+            "org.jetbrains.kotlin.test.TestInfrastructureException",
+        ),
+)
 public expect fun TestInfrastructureException(
     message: String,
     cause: Throwable? = null,
