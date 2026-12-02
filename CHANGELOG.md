@@ -65,6 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Backport `JvmCodegenDirectives`, passing through to `CodegenTestDirectives`.
 - Forward-port `LibraryProvider` test service (as a no-op)
 - Backport `commonConfigurationForJsTest` and `setUpDefaultDirectivesForJsBoxTest`
+- Backport `KtSourceElementOffsetStrategy` and `fakeElement`.
 
 ### Deprecated
 

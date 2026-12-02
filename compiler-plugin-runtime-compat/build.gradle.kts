@@ -37,6 +37,7 @@ pluginDevKit {
         pre("2.3.20-dev-5117", "preDeclarationFinder")
         pre("2.3.20-dev-1557", "preClassIdBasedLocality")
         preDev(2, 3, 20, "preIrAnnotationAndFirNamedFunction")
+        pre("2.3.0-dev-183", "preKtSourceElementOffsetStrategy")
         preDev(2, 3, "preSymbolUtils")
         groupVersions("preSourcelessDiagnostics") {
             it < KotlinToolingVersion("2.2.20-dev-6624") ||
