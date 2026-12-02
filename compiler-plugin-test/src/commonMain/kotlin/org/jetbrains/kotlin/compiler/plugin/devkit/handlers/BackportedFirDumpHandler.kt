@@ -7,7 +7,6 @@ package org.jetbrains.kotlin.compiler.plugin.devkit.handlers
 
 import org.jetbrains.kotlin.compiler.plugin.devkit.DISABLE_FIR_DUMP_HANDLER
 import org.jetbrains.kotlin.compiler.plugin.devkit.DisableFirDumpHandlerContainer
-import org.jetbrains.kotlin.compiler.plugin.devkit.JvmCodegenDirectivesCompat.CHECK_BYTECODE_LISTING
 import org.jetbrains.kotlin.compiler.plugin.devkit.TestDumpDirectives
 import org.jetbrains.kotlin.compiler.plugin.devkit.assertEqualsToDump
 import org.jetbrains.kotlin.compiler.plugin.devkit.collectFilesForRenderingCompat
@@ -27,6 +26,7 @@ import org.jetbrains.kotlin.fir.symbols.lazyDeclarationResolver
 import org.jetbrains.kotlin.test.directives.ConfigurationDirectives.DISABLE_TYPEALIAS_EXPANSION
 import org.jetbrains.kotlin.test.directives.FirDiagnosticsDirectives
 import org.jetbrains.kotlin.test.directives.FirDiagnosticsDirectives.USE_LATEST_LANGUAGE_VERSION
+import org.jetbrains.kotlin.test.directives.JvmCodegenDirectives.CHECK_BYTECODE_LISTING
 import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
 import org.jetbrains.kotlin.test.directives.model.RegisteredDirectives
 import org.jetbrains.kotlin.test.frontend.fir.FirOutputArtifact

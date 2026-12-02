@@ -2,8 +2,8 @@
 
 package org.jetbrains.kotlin.compiler.plugin.devkit.runners
 
-import org.jetbrains.kotlin.compiler.plugin.devkit.JvmCodegenDirectivesCompat.IGNORE_DEXING
 import org.jetbrains.kotlin.test.builders.RegisteredDirectivesBuilder
+import org.jetbrains.kotlin.test.directives.JvmCodegenDirectives.IGNORE_DEXING
 import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives
 
 internal fun RegisteredDirectivesBuilder.jvmDefaults() {

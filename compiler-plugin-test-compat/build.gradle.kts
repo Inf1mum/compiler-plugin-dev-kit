@@ -30,6 +30,7 @@ pluginDevKit {
     }
 
     versionHierarchy {
+        pre("2.5.20-dev-3434", "preJvmCodegenDirectives")
         pre("2.4.20-dev-5744", "preTestInfrastructureException")
         pre("2.4.20-dev-2793", "preFirDistinctSourceElementsHandler")
         pre("2.4.20-dev-1633", "preTestFailureSuppressor")

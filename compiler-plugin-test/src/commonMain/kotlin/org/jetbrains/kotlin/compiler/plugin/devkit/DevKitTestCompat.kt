@@ -135,6 +135,15 @@ public expect val libraryProviderCtor: Constructor<TestService>?
 
 public expect val backendTestPhase: TestPhase
 
+@Deprecated(
+    "Use the real JvmCodegenDirectives instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "JvmCodegenDirectives",
+            "org.jetbrains.kotlin.test.directives.JvmCodegenDirectives",
+        ),
+)
 public expect object JvmCodegenDirectivesCompat : SimpleDirectivesContainer {
     public val JAVAC_OPTIONS: StringDirective
 
