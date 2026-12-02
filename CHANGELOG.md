@@ -64,6 +64,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Backport `NoIrCompilationErrorsHandler`, a typealias to `NoFir2IrCompilationErrorsHandler`
 - Backport `JvmCodegenDirectives`, passing through to `CodegenTestDirectives`.
 - Forward-port `LibraryProvider` test service (as a no-op)
+- Backport `commonConfigurationForJsTest` and `setUpDefaultDirectivesForJsBoxTest`
 
 ### Deprecated
 
@@ -79,6 +80,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
     - `NoIrCompilationErrorsHandlerCompat`
     - `JvmCodegenDirectivesCompat`
     - `libraryProviderCtor`
+    - `commonConfigurationForJsTestCompat` and `setUpDefaultDirectivesForJsBoxTestCompat`
 
 ### Fixed
 

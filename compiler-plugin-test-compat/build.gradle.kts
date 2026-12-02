@@ -1,3 +1,6 @@
+import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
+import org.jetbrains.kotlin.tooling.core.toKotlinVersion
+
 plugins {
     kotlin("multiplatform")
     pluginDevKit("compiler-library")
@@ -45,6 +48,11 @@ pluginDevKit {
         pre("2.2.20-dev-5541", "preFirInferenceLogger")
         pre("2.2.20-dev-5430", "preBaselessSpecHelpersSourceFilesProvider")
         pre("2.2.0-Beta1", "preTestPhase")
+
+        groupVersionsCli("preFirOnlyJs") {
+            it.toKotlinVersion() >= KotlinVersion(2, 3) &&
+                it < KotlinToolingVersion("2.3.20-dev-6046")
+        }
     }
 }
 
