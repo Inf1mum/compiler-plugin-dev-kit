@@ -110,7 +110,7 @@ public expect fun TestInfrastructureException(
 
 /**
  * Checks that the source elements of FIR declarations in the analyzed FIR files are distinct. See
- * [checkDistinctSourceElements] for more information.
+ * [org.jetbrains.kotlin.test.frontend.fir.checkDistinctSourceElements] for more information.
  *
  * The handler checks FIR files *after* analysis, which means that FIR elements have already been
  * transformed. The tree might be different compared to its raw state, so the checker might not
@@ -120,6 +120,15 @@ public expect fun TestInfrastructureException(
  *
  * See `LLDistinctSourceElementsChecker` for the corresponding Analysis API checker.
  */
+@Deprecated(
+    "Use real FirDistinctSourceElementsHandler",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "FirDistinctSourceElementsHandler(testServices)",
+            "org.jetbrains.kotlin.test.frontend.fir.handlers.FirDistinctSourceElementsHandler",
+        ),
+)
 public expect fun FirDistinctSourceElementsHandler(testServices: TestServices): FirAnalysisHandler
 
 public expect val libraryProviderCtor: Constructor<TestService>?
