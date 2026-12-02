@@ -2,7 +2,7 @@ package org.jetbrains.kotlin.compiler.plugin.devkit
 
 import org.jetbrains.kotlin.compiler.plugin.devkit.handlers.BackportedFirDumpHandler
 import org.jetbrains.kotlin.test.WrappedException
-import org.jetbrains.kotlin.test.backend.handlers.NoFir2IrCompilationErrorsHandler
+import org.jetbrains.kotlin.test.backend.handlers.NoIrCompilationErrorsHandler
 import org.jetbrains.kotlin.test.backend.ir.IrBackendInput
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
 import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
@@ -63,4 +63,4 @@ public class TagsGeneratorCheckerCompat(testServices: TestServices) :
 
 public actual fun NoIrCompilationErrorsHandlerCompat(
     testServices: TestServices
-): BackendInputHandler<IrBackendInput> = NoFir2IrCompilationErrorsHandler(testServices)
+): BackendInputHandler<IrBackendInput> = NoIrCompilationErrorsHandler(testServices)

@@ -190,6 +190,15 @@ public expect val DisableFirDumpHandlerContainer: SimpleDirectivesContainer
 
 public expect fun TestConfigurationBuilder.registerTagsGeneratorChecker()
 
+@Deprecated(
+    "Use the real NoIrCompilationErrorsHandler instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "NoIrCompilationErrorsHandler(testServices)",
+            "org.jetbrains.kotlin.test.backend.handlers.NoIrCompilationErrorsHandler",
+        ),
+)
 public expect fun NoIrCompilationErrorsHandlerCompat(
     testServices: TestServices
 ): BackendInputHandler<IrBackendInput>

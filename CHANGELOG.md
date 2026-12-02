@@ -61,6 +61,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Backport `setupJvmPipelineSteps`
 - Backport `TestInfrastructureException`, `checkTestInfrastructure`, `testInfraError`
 - Backport `FirDistinctSourceElementsHandler` (as a no-op)
+- Backport `NoIrCompilationErrorsHandler`, a typealias to `NoFir2IrCompilationErrorsHandler`
 
 ### Deprecated
 
@@ -73,6 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
     - `setupJvmPipelineSteps`
     - `TestInfrastructureException`, `checkTestInfrastructure`, `testInfraError`
     - `FirDistinctSourceElementsHandler`
+    - `NoIrCompilationErrorsHandlerCompat`
 
 ### Fixed
 

@@ -5,7 +5,6 @@
 
 package org.jetbrains.kotlin.compiler.plugin.devkit.runners
 
-import org.jetbrains.kotlin.compiler.plugin.devkit.NoIrCompilationErrorsHandlerCompat
 import org.jetbrains.kotlin.compiler.plugin.devkit.backendTestPhase
 import org.jetbrains.kotlin.compiler.plugin.devkit.handlers.BackportedFirDumpHandler
 import org.jetbrains.kotlin.compiler.plugin.devkit.registerTagsGeneratorChecker
@@ -14,6 +13,7 @@ import org.jetbrains.kotlin.test.FirParser
 import org.jetbrains.kotlin.test.TargetBackend
 import org.jetbrains.kotlin.test.backend.BlackBoxCodegenSuppressor.SuppressionChecker
 import org.jetbrains.kotlin.test.backend.handlers.NoFirCompilationErrorsHandler
+import org.jetbrains.kotlin.test.backend.handlers.NoIrCompilationErrorsHandler
 import org.jetbrains.kotlin.test.backend.ir.IrDiagnosticsHandler
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
 import org.jetbrains.kotlin.test.builders.configureFirHandlersStep
@@ -63,7 +63,7 @@ public abstract class BackportedFirPhasedDiagnosticTest(
             configureIrHandlersStep {
                 useHandlers(
                     ::IrDiagnosticsHandler,
-                    ::NoIrCompilationErrorsHandlerCompat,
+                    ::NoIrCompilationErrorsHandler,
                 )
             }
 

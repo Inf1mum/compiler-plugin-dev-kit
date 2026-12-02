@@ -37,6 +37,8 @@ pluginDevKit {
         splitDev(2, 4, 20, "NonGroupingStageTestConfigurationBuilder")
         preDev(2, 4, "preNonGroupingPhaseTestConfigurationBuilder")
 
+        pre("2.3.0-dev-5812", "preNoIrCompilationErrorsHandler")
+
         pre("2.2.20-dev-5747", "preTagsGeneratorChecker")
         pre("2.2.20-dev-5541", "preFirInferenceLogger")
         pre("2.2.20-dev-5430", "preBaselessSpecHelpersSourceFilesProvider")
