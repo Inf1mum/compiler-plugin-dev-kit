@@ -66,6 +66,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Forward-port `LibraryProvider` test service (as a no-op)
 - Backport `commonConfigurationForJsTest` and `setUpDefaultDirectivesForJsBoxTest`
 - Backport `KtSourceElementOffsetStrategy` and `fakeElement`.
+- `fakeElementCompat` and `pluginGenerated` overloads taking the compiler's `KtSourceElementOffsetStrategy`.
 
 ### Deprecated
 
@@ -82,6 +83,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
     - `JvmCodegenDirectivesCompat`
     - `libraryProviderCtor`
     - `commonConfigurationForJsTestCompat` and `setUpDefaultDirectivesForJsBoxTestCompat`
+- `fakeElementCompat`, in favor of a new overload taking the compiler's `KtSourceElementOffsetStrategy`. The function
+  remains binary-compatible and source-compatible
+- The devkit's `KtSourceElementOffsetStrategy` copy, in favor of the compiler's class
 
 ### Fixed
 

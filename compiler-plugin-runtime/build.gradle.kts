@@ -50,11 +50,14 @@ pluginDevKit {
             it >= irDiagnosticReporterAtVersion && it != KotlinToolingVersion("2.5.0-Beta1")
         }
 
-        post("2.5.0-dev-5651", "postFakeElementMember")
+        val fakeElementMember = KotlinToolingVersion("2.5.0-dev-5651")
+        val ktSourceElementOffsetStrategy = KotlinToolingVersion("2.3.0-dev-183")
+        post(fakeElementMember, "postFakeElementMember")
         groupVersions("preFakeElementMember") {
-            it.toKotlinVersion() >= KotlinVersion(2, 3) &&
-                it < KotlinToolingVersion("2.5.0-dev-5651")
+            it in ktSourceElementOffsetStrategy..<fakeElementMember
         }
+        pre(ktSourceElementOffsetStrategy, "preKtSourceElementOffsetStrategy")
+
         split("2.5.0-dev-1109", "ConeTypeParameterRefactor")
         split("2.4.20-dev-2793", "PluginGeneratedCustom")
 
@@ -67,15 +70,5 @@ pluginDevKit {
         pre("2.3.20-dev-1309", "preHasErrors")
 
         split("2.3.20-dev-5117", "DeclarationFinder")
-        splitDev(2, 3, "KtSourceElementOffsetStrategy")
-    }
-}
-
-kotlin.sourceSets {
-    named("preFakeElementMemberMain") {
-        dependsOn(getByName("postKtSourceElementOffsetStrategyMain"))
-    }
-    named("postFakeElementMemberMain") {
-        dependsOn(getByName("postKtSourceElementOffsetStrategyMain"))
     }
 }
