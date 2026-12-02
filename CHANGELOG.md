@@ -56,11 +56,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Compatibility typealiases for `ConeTypeParameterLookupTag`, and `ConeTypeParameterLookupTag.symbolCompat` for its
   `symbol` property
 - `AfterAnalysisCheckerCompat`, providing `check(thereWereFailures: Boolean) on all platforms`
+- Compatibility typealias for `TestFailureSuppressor`, and backported `TestFailureSuppressorBySingleDirective` and
+  `SimpleTestFailureSuppressor`
 
 ### Deprecated
 
 - `afterAnalysisChecker`. It always ignored its `directives` parameter, and provided `TestServices` as a context. Both
   are very weird choices. Use `AfterAnalysisCheckerCompat` instead
+- `useFailureSuppressorsCompat` was too permissive: it accepted any `ServicesAndDirectivesContainer`. It's now
+  deprecated, with an overload taking `TestFailureSuppressor` as a replacement
 
 ### Fixed
 

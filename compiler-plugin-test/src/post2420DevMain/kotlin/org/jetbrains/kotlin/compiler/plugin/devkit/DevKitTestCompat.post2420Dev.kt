@@ -9,7 +9,6 @@ import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
 import org.jetbrains.kotlin.test.frontend.fir.handlers.FirAnalysisHandler
 import org.jetbrains.kotlin.test.frontend.fir.handlers.FirDistinctSourceElementsHandler
 import org.jetbrains.kotlin.test.model.AfterAnalysisChecker
-import org.jetbrains.kotlin.test.model.ServicesAndDirectivesContainer
 import org.jetbrains.kotlin.test.model.TestFailureSuppressor
 import org.jetbrains.kotlin.test.services.TestServices
 
@@ -22,15 +21,11 @@ public actual fun afterAnalysisChecker(
         override fun check(thereWereFailures: Boolean) = check(testServices, thereWereFailures)
     }
 
-@Suppress("UNCHECKED_CAST", "KotlinConstantConditions")
 public actual fun TestConfigurationBuilder.useFailureSuppressorsCompat(
-    vararg checkers: Constructor<ServicesAndDirectivesContainer>,
+    vararg suppressors: Constructor<TestFailureSuppressor>,
     insertAtFirst: Boolean,
 ) {
-    useFailureSuppressors(
-        *(checkers as Array<out Constructor<TestFailureSuppressor>>),
-        insertAtFirst = insertAtFirst,
-    )
+    useFailureSuppressors(suppressors = suppressors, insertAtFirst = insertAtFirst)
 }
 
 public actual fun RegisteredDirectivesBuilder.firIdenticalCompat() {}

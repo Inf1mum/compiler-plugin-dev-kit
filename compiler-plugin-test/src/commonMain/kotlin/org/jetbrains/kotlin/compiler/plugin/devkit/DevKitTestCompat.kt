@@ -19,6 +19,7 @@ import org.jetbrains.kotlin.test.frontend.fir.handlers.FirAnalysisHandler
 import org.jetbrains.kotlin.test.model.AfterAnalysisChecker
 import org.jetbrains.kotlin.test.model.BackendInputHandler
 import org.jetbrains.kotlin.test.model.ServicesAndDirectivesContainer
+import org.jetbrains.kotlin.test.model.TestFailureSuppressor
 import org.jetbrains.kotlin.test.model.TestFile
 import org.jetbrains.kotlin.test.model.TestModule
 import org.jetbrains.kotlin.test.services.TestPhase
@@ -39,8 +40,30 @@ public expect fun afterAnalysisChecker(
     check: context(TestServices) (thereWereFailures: Boolean) -> Unit,
 ): AfterAnalysisChecker
 
-public expect fun TestConfigurationBuilder.useFailureSuppressorsCompat(
+@Deprecated(
+    "this call might fail at runtime because its type doesn't match `TestFailureSuppressor`",
+    level = DeprecationLevel.ERROR,
+    replaceWith =
+        ReplaceWith(
+            "useFailureSuppressorsCompat(suppressors = checkers as Array<Constructor<TestFailureSuppressor>>, insertAtFirst = insertAtFirst)",
+            "org.jetbrains.kotlin.test.Constructor",
+            "org.jetbrains.kotlin.test.model.TestFailureSuppressor",
+        ),
+)
+@JvmName("useFailureSuppressorsCompatBad")
+public fun TestConfigurationBuilder.useFailureSuppressorsCompat(
     vararg checkers: Constructor<ServicesAndDirectivesContainer>,
+    insertAtFirst: Boolean = false,
+) {
+    @Suppress("UNCHECKED_CAST", "KotlinConstantConditions")
+    useFailureSuppressorsCompat(
+        suppressors = checkers as Array<Constructor<TestFailureSuppressor>>,
+        insertAtFirst = insertAtFirst,
+    )
+}
+
+public expect fun TestConfigurationBuilder.useFailureSuppressorsCompat(
+    vararg suppressors: Constructor<TestFailureSuppressor>,
     insertAtFirst: Boolean = false,
 )
 
