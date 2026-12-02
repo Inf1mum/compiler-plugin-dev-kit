@@ -58,6 +58,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `AfterAnalysisCheckerCompat`, providing `check(thereWereFailures: Boolean) on all platforms`
 - Compatibility typealias for `TestFailureSuppressor`, and backported `TestFailureSuppressorBySingleDirective` and
   `SimpleTestFailureSuppressor`
+- Backport `setupJvmPipelineSteps`
 
 ### Deprecated
 
@@ -65,6 +66,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   are very weird choices. Use `AfterAnalysisCheckerCompat` instead
 - `useFailureSuppressorsCompat` was too permissive: it accepted any `ServicesAndDirectivesContainer`. It's now
   deprecated, with an overload taking `TestFailureSuppressor` as a replacement
+- `setupJvmPipelineSteps` compatibility function is deprecated, since this release backports it directly in its same
+  package
 
 ### Fixed
 

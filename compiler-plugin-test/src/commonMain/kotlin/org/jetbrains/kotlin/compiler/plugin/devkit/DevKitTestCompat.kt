@@ -69,6 +69,15 @@ public expect fun TestConfigurationBuilder.useFailureSuppressorsCompat(
 
 public expect fun RegisteredDirectivesBuilder.firIdenticalCompat()
 
+@Deprecated(
+    "Use the real `setupJvmPipelineSteps` instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "setupJvmPipelineSteps(parser)",
+            "org.jetbrains.kotlin.test.configuration.setupJvmPipelineSteps",
+        ),
+)
 public expect fun TestConfigurationBuilder.setupJvmPipelineSteps(parser: FirParser)
 
 /**
