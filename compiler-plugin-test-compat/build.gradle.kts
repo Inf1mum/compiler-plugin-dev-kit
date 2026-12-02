@@ -31,6 +31,7 @@ pluginDevKit {
 
     versionHierarchy {
         pre("2.5.20-dev-3434", "preJvmCodegenDirectives")
+        post("2.5.0-dev-5676", "postLibraryProviderRemoval")
         pre("2.4.20-dev-5744", "preTestInfrastructureException")
         pre("2.4.20-dev-2793", "preFirDistinctSourceElementsHandler")
         pre("2.4.20-dev-1633", "preTestFailureSuppressor")
@@ -49,6 +50,8 @@ pluginDevKit {
 
 kotlin {
     sourceSets {
-        named("preTestFailureSuppressorMain") { dependsOn(getByName("preTestInfrastructureExceptionMain")) }
+        named("preTestFailureSuppressorMain") {
+            dependsOn(getByName("preTestInfrastructureExceptionMain"))
+        }
     }
 }

@@ -131,6 +131,15 @@ public expect fun TestInfrastructureException(
 )
 public expect fun FirDistinctSourceElementsHandler(testServices: TestServices): FirAnalysisHandler
 
+@Deprecated(
+    "Use ::LibraryProvider directly instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "::LibraryProvider",
+            "org.jetbrains.kotlin.test.services.LibraryProvider",
+        ),
+)
 public expect val libraryProviderCtor: Constructor<TestService>?
 
 public expect val backendTestPhase: TestPhase
