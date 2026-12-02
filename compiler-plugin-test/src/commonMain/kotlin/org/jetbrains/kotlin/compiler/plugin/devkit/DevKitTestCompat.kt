@@ -25,6 +25,14 @@ import org.jetbrains.kotlin.test.services.TestPhase
 import org.jetbrains.kotlin.test.services.TestService
 import org.jetbrains.kotlin.test.services.TestServices
 
+@Deprecated(
+    "use AfterAnalysisCheckerCompat",
+    level = DeprecationLevel.ERROR,
+    replaceWith =
+        ReplaceWith(
+            "object: AfterAnalysisCheckerCompat() { override fun check(thereWereFailures: Boolean) { check(testServices, thereWereFailures) } }"
+        ),
+)
 public expect fun afterAnalysisChecker(
     testServices: TestServices,
     directives: List<DirectivesContainer>?,

@@ -55,17 +55,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `delegatingDiagnosticReporter` for filtering or modifying diagnostics across versions
 - Compatibility typealiases for `ConeTypeParameterLookupTag`, and `ConeTypeParameterLookupTag.symbolCompat` for its
   `symbol` property
+- `AfterAnalysisCheckerCompat`, providing `check(thereWereFailures: Boolean) on all platforms`
+
+### Deprecated
+
+- `afterAnalysisChecker`. It always ignored its `directives` parameter, and provided `TestServices` as a context. Both
+  are very weird choices. Use `AfterAnalysisCheckerCompat` instead
 
 ### Fixed
 
 - IDE sync improvements:
-    - The DevKit now registers the IDE import dependency resolvers once for each project, not once for each target. The duplicate
-      registrations slowed IDE sync.
-    - IDE import's knowledge a local compiler library is faster and never stale. Previously, the information
-      was read from the JAR of the compiler library, without declaring an explicit dependency on it. Now, the information is
+    - The DevKit now registers the IDE import dependency resolvers once for each project, not once for each target. The
+      duplicate registrations slowed IDE sync.
+    - IDE import's knowledge a local compiler library is faster and never stale. Previously, the information was read
+      from the JAR of the compiler library, without declaring an explicit dependency on it. Now, the information is
       provided using an extra (local-only) artifact that IDE import explicitly depends on.
-    - The POM of `kotlin-compiler-tests-for-ide` declares unpublished test framework modules (which it embeds anyway). These
-      missing modules slowed down IDE dependency resolution, so the DevKit now excludes them (#121).
+    - The POM of `kotlin-compiler-tests-for-ide` declares unpublished test framework modules (which it embeds anyway).
+      These missing modules slowed down IDE dependency resolution, so the DevKit now excludes them (#121).
 
 ## [0.1.0] - 2026-11-20
 
