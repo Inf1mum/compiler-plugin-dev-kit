@@ -46,3 +46,9 @@ pluginDevKit {
         pre("2.2.0-Beta1", "preTestPhase")
     }
 }
+
+kotlin {
+    sourceSets {
+        named("preTestFailureSuppressorMain") { dependsOn(getByName("preTestInfrastructureExceptionMain")) }
+    }
+}
