@@ -61,6 +61,15 @@ public class TagsGeneratorCheckerCompat(testServices: TestServices) :
     }
 }
 
+@Deprecated(
+    "Use the real NoIrCompilationErrorsHandler instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "NoIrCompilationErrorsHandler(testServices)",
+            "org.jetbrains.kotlin.test.backend.handlers.NoIrCompilationErrorsHandler",
+        ),
+)
 public actual fun NoIrCompilationErrorsHandlerCompat(
     testServices: TestServices
 ): BackendInputHandler<IrBackendInput> = NoIrCompilationErrorsHandler(testServices)

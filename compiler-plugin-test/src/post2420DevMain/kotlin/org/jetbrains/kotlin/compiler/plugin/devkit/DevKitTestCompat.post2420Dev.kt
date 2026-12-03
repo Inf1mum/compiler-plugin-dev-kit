@@ -12,6 +12,14 @@ import org.jetbrains.kotlin.test.model.AfterAnalysisChecker
 import org.jetbrains.kotlin.test.model.TestFailureSuppressor
 import org.jetbrains.kotlin.test.services.TestServices
 
+@Deprecated(
+    "use AfterAnalysisCheckerCompat",
+    level = DeprecationLevel.ERROR,
+    replaceWith =
+        ReplaceWith(
+            "object: AfterAnalysisCheckerCompat() { override fun check(thereWereFailures: Boolean) { check(testServices, thereWereFailures) } }"
+        ),
+)
 public actual fun afterAnalysisChecker(
     testServices: TestServices,
     directives: List<DirectivesContainer>?,
@@ -30,9 +38,27 @@ public actual fun TestConfigurationBuilder.useFailureSuppressorsCompat(
 
 public actual fun RegisteredDirectivesBuilder.firIdenticalCompat() {}
 
+@Deprecated(
+    "Use the real `setupJvmPipelineSteps` instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "setupJvmPipelineSteps(parser)",
+            "org.jetbrains.kotlin.test.configuration.setupJvmPipelineSteps",
+        ),
+)
 public actual fun TestConfigurationBuilder.setupJvmPipelineSteps(parser: FirParser) {
     realSetupJvmPipelineSteps(parser)
 }
 
+@Deprecated(
+    "Use real FirDistinctSourceElementsHandler",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "FirDistinctSourceElementsHandler(testServices)",
+            "org.jetbrains.kotlin.test.frontend.fir.handlers.FirDistinctSourceElementsHandler",
+        ),
+)
 public actual fun FirDistinctSourceElementsHandler(testServices: TestServices): FirAnalysisHandler =
     FirDistinctSourceElementsHandler(testServices)

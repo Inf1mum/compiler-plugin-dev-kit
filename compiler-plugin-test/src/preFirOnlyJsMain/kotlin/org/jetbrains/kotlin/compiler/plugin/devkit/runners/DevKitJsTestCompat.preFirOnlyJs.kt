@@ -23,10 +23,28 @@ import org.jetbrains.kotlin.test.model.FrontendFacade
 import org.jetbrains.kotlin.test.model.FrontendKinds
 import org.jetbrains.kotlin.test.runners.AbstractKotlinCompilerTest
 
+@Deprecated(
+    "Use the real commonConfigurationForJsTest instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "commonConfigurationForJsTest()",
+            "org.jetbrains.kotlin.js.test.runners.commonConfigurationForJsTest",
+        ),
+)
 public actual fun TestConfigurationBuilder.commonConfigurationForJsTestCompat() {
     commonConfigurationForJsTest()
 }
 
+@Deprecated(
+    "Use the real setUpDefaultDirectivesForJsBoxTest instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "setUpDefaultDirectivesForJsBoxTest(parser)",
+            "org.jetbrains.kotlin.js.test.runners.setUpDefaultDirectivesForJsBoxTest",
+        ),
+)
 public actual fun TestConfigurationBuilder.setUpDefaultDirectivesForJsBoxTestCompat(
     parser: FirParser
 ) {

@@ -6,6 +6,15 @@ package org.jetbrains.kotlin.compiler.plugin.devkit
 
 import org.jetbrains.kotlin.test.TestInfrastructureException
 
+@Deprecated(
+    "Use the real TestInfrastructureException instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "TestInfrastructureException(message, cause)",
+            "org.jetbrains.kotlin.test.TestInfrastructureException",
+        ),
+)
 public actual fun TestInfrastructureException(
     message: String,
     cause: Throwable?,
