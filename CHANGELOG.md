@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
 ### Added
 
 - The DevKit supports newly released Kotlin versions, including `2.5.0-RC2`, and `dev` builds up to `2.5.20-dev-6103`.
@@ -136,5 +138,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The functional-test setup of `gradle-plugin` now registers plugin dependencies declared in the same build and in the
   root build, not only in included builds (#105).
 
-[Unreleased]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.0.4-dev-377...v0.1.0
