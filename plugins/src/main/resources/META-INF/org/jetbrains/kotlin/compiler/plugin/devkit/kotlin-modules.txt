@@ -162,6 +162,7 @@ kotlin-klib-abi-reader=kotlin-klib-abi-reader
 kotlin-klib-commonizer=UNSUPPORTED
 kotlin-klib-commonizer-api=kotlin-klib-commonizer-api
 kotlin-klib-commonizer-embeddable=kotlin-klib-commonizer-embeddable
+kotlin-konan-targets=kotlin-konan-targets
 kotlin-lombok=kotlin-lombok
 kotlin-lombok-compiler-plugin=lombok-compiler-plugin-for-ide
 kotlin-lombok-compiler-plugin-embeddable=kotlin-lombok-compiler-plugin-embeddable
