@@ -29,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
     - `SpecHelpersSourceFilesProvider` constructor without `baseDir`
     - `TestPhase` type alias
 - A [multiversioning guide](./docs/multiversioning/0-multiversioning.md)
+- `pluginId`, `classLoaderId`, and `generatedClassesPackage` properties to replace the all-encompassing `pluginPackage`.
+    - Using `classLoaderId` allows cross-plugin interaction (#66)! 
 - Backported `DeclarationFinder` to pre-2.3.20, with convenience *properties* `finderForBuiltins` and `finderForSource`,
   and compatibility methods `finderForBuiltinsCompat` and `finderForSourceCompat` that closely match the API (#108)
     - This does not backport the IC semantics, though. #141 tracks such future work
@@ -72,6 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Deprecated
 
+- `pluginPackage`, which is now split into `pluginId`, `classLoaderId`, and `generatedClassesPackage`.
 - `afterAnalysisChecker`. It always ignored its `directives` parameter, and provided `TestServices` as a context. Both
   are very weird choices. Use `AfterAnalysisCheckerCompat` instead
 - `useFailureSuppressorsCompat` was too permissive: it accepted any `ServicesAndDirectivesContainer`. It's now
