@@ -6,6 +6,6 @@
 package org.jetbrains.kotlin.config
 
 @RequiresOptIn(
-    "Direct access to the message collector is discouraged. Consider using `CompilerConfiguration.report`."
+    "Direct access to the message collector is discouraged. Consider using `CompilerConfiguration.report`.",
 )
 public annotation class MessageCollectorAccess

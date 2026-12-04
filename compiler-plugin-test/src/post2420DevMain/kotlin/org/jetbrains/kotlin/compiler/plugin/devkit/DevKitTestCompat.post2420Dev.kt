@@ -17,7 +17,7 @@ import org.jetbrains.kotlin.test.services.TestServices
     level = DeprecationLevel.ERROR,
     replaceWith =
         ReplaceWith(
-            "object: AfterAnalysisCheckerCompat() { override fun check(thereWereFailures: Boolean) { check(testServices, thereWereFailures) } }"
+            "object: AfterAnalysisCheckerCompat() { override fun check(thereWereFailures: Boolean) { check(testServices, thereWereFailures) } }",
         ),
 )
 public actual fun afterAnalysisChecker(

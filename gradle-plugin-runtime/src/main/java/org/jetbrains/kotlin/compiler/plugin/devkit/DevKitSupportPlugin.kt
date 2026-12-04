@@ -24,7 +24,7 @@ public abstract class DevKitSupportPlugin(public val info: DevKitPluginInfo) :
     public open fun Project.shouldAddRuntimeDependency(): Boolean = true
 
     final override fun applyToCompilation(
-        kotlinCompilation: KotlinCompilation<*>
+        kotlinCompilation: KotlinCompilation<*>,
     ): Provider<List<SubpluginOption>> {
         val project = kotlinCompilation.project
 
@@ -37,6 +37,6 @@ public abstract class DevKitSupportPlugin(public val info: DevKitPluginInfo) :
     }
 
     public open fun Project.applyToCompilation(
-        kotlinCompilation: KotlinCompilation<*>
+        kotlinCompilation: KotlinCompilation<*>,
     ): Provider<List<SubpluginOption>> = provider { emptyList() }
 }

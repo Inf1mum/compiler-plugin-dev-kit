@@ -41,7 +41,7 @@ public fun source(
                 appendLine()
                 appendLine()
                 appendLine(source.trimIndent())
-            }
+            },
         )
         .withSourceSet(sourceSet)
         .withPath(packageName, fileName)

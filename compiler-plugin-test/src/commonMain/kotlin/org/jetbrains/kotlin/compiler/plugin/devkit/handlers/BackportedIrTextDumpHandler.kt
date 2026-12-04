@@ -109,7 +109,7 @@ public class BackportedIrTextDumpHandler(
                     val expectedFile = baseFile.withSuffixAndExtension(suffix, getDumpExtension())
                     assertions.assertEqualsToFile(expectedFile, classDump)
                 }
-            }
+            },
         )
     }
 
@@ -118,7 +118,7 @@ public class BackportedIrTextDumpHandler(
 
         return findClassCompat(classId)?.owner
             ?: throw TestInfrastructureException(
-                "Can't find a class in external dependencies: $externalClassId"
+                "Can't find a class in external dependencies: $externalClassId",
             )
     }
 
@@ -158,7 +158,7 @@ private class IrFileEntryPathRelativizer(private val testServices: TestServices)
 }
 
 private fun TestModule.independentSourceDirectoryPathsTransitive(
-    testServices: TestServices
+    testServices: TestServices,
 ): List<String> {
     return buildList {
         addAll(transitiveRegularDependencies(includeSelf = true))

@@ -13,7 +13,7 @@ internal const val PSI_TYPE_REMOVAL_MESSAGE =
     level = DeprecationLevel.WARNING,
     replaceWith =
         ReplaceWith(
-            "KtDiagnosticFactory0(name, severity, defaultPositioningStrategy, rendererFactory)"
+            "KtDiagnosticFactory0(name, severity, defaultPositioningStrategy, rendererFactory)",
         ),
 )
 public fun KtDiagnosticFactory0(
@@ -30,7 +30,7 @@ public fun KtDiagnosticFactory0(
     level = DeprecationLevel.WARNING,
     replaceWith =
         ReplaceWith(
-            "KtDiagnosticFactory1(name, severity, defaultPositioningStrategy, rendererFactory)"
+            "KtDiagnosticFactory1(name, severity, defaultPositioningStrategy, rendererFactory)",
         ),
 )
 public fun <A> KtDiagnosticFactory1(
@@ -47,7 +47,7 @@ public fun <A> KtDiagnosticFactory1(
     level = DeprecationLevel.WARNING,
     replaceWith =
         ReplaceWith(
-            "KtDiagnosticFactory2(name, severity, defaultPositioningStrategy, rendererFactory)"
+            "KtDiagnosticFactory2(name, severity, defaultPositioningStrategy, rendererFactory)",
         ),
 )
 public fun <A, B> KtDiagnosticFactory2(
@@ -64,7 +64,7 @@ public fun <A, B> KtDiagnosticFactory2(
     level = DeprecationLevel.WARNING,
     replaceWith =
         ReplaceWith(
-            "KtDiagnosticFactory3(name, severity, defaultPositioningStrategy, rendererFactory)"
+            "KtDiagnosticFactory3(name, severity, defaultPositioningStrategy, rendererFactory)",
         ),
 )
 public fun <A, B, C> KtDiagnosticFactory3(
@@ -81,7 +81,7 @@ public fun <A, B, C> KtDiagnosticFactory3(
     level = DeprecationLevel.WARNING,
     replaceWith =
         ReplaceWith(
-            "KtDiagnosticFactory4(name, severity, defaultPositioningStrategy, rendererFactory)"
+            "KtDiagnosticFactory4(name, severity, defaultPositioningStrategy, rendererFactory)",
         ),
 )
 public fun <A, B, C, D> KtDiagnosticFactory4(

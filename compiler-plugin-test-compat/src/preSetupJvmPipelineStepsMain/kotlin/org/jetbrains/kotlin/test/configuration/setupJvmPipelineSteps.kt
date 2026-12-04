@@ -8,7 +8,7 @@ import org.jetbrains.kotlin.test.frontend.fir.FirCliJvmFacade
 import org.jetbrains.kotlin.test.model.FrontendKinds
 
 public fun TestConfigurationBuilder.setupJvmPipelineSteps(
-    @Suppress("UNUSED_PARAMETER") parser: FirParser
+    @Suppress("UNUSED_PARAMETER") parser: FirParser,
 ) {
     commonConfigurationForJvmTest(
         targetFrontend = FrontendKinds.FIR,

@@ -85,7 +85,7 @@ public abstract class AbstractDevKitGradleProject(
             .write()
 
     protected fun multiModuleProject(
-        configure: MultiModuleProjectBuilder.() -> Unit
+        configure: MultiModuleProjectBuilder.() -> Unit,
     ): GradleProject {
         val builder = MultiModuleProjectBuilder()
         builder.configure()
@@ -137,7 +137,7 @@ public abstract class AbstractDevKitGradleProject(
                                 }
                                 if (config.dependencies.isNotEmpty()) {
                                     dependencies(
-                                        *config.dependencies.mappedForTarget().toTypedArray()
+                                        *config.dependencies.mappedForTarget().toTypedArray(),
                                     )
                                 }
                                 config.buildScriptExtra?.invoke(this)
@@ -153,7 +153,7 @@ public abstract class AbstractDevKitGradleProject(
             return map { dep ->
                 dep.copy(
                     configuration =
-                        "commonMain" + dep.configuration.replaceFirstChar { it.titlecase() }
+                        "commonMain" + dep.configuration.replaceFirstChar { it.titlecase() },
                 )
             }
         }
@@ -207,8 +207,8 @@ public abstract class AbstractDevKitGradleProject(
                             addAll(Repository.FUNC_TEST_INCLUDED_BUILDS)
                             addAll(Repository.DEFAULT_PLUGINS)
                             addAll(KOTLIN_REPOS)
-                        }
-                    )
+                        },
+                    ),
                 )
             dependencyResolutionManagement =
                 DependencyResolutionManagement(
@@ -217,8 +217,8 @@ public abstract class AbstractDevKitGradleProject(
                             addAll(Repository.FUNC_TEST_INCLUDED_BUILDS)
                             addAll(Repository.DEFAULT)
                             addAll(KOTLIN_REPOS)
-                        }
-                    )
+                        },
+                    ),
                 )
         }
         gradleProperties = gradleProperties.plus(extraGradleProperties)
@@ -241,7 +241,7 @@ public abstract class AbstractDevKitGradleProject(
                 onBuildScript()
                 if (multiplatform) append(multiplatformTargetsBlock())
                 append(pluginConfigBlock())
-            }
+            },
         )
     }
 

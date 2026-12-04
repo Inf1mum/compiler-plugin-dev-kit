@@ -50,14 +50,14 @@ public open class BackportedJsTest(
             setupIrTextDumpHandlers()
             configureJsArtifactsHandlersStep {
                 useHandlers(
-                    ::JsIrRecompiledArtifactsIdentityHandler
+                    ::JsIrRecompiledArtifactsIdentityHandler,
                     // CHANGED: doesn't seem relevant for plugin devs. Added in 2.4.20-Beta2
                     // ::JsSizeHandler,
                 )
             }
 
             forTestsMatching(
-                "${JsEnvironmentConfigurator.TEST_DATA_DIR_PATH}/box/closure/inlineAnonymousFunctions/*"
+                "${JsEnvironmentConfigurator.TEST_DATA_DIR_PATH}/box/closure/inlineAnonymousFunctions/*",
             ) {
                 defaultDirectives {
                     +JsEnvironmentConfigurationDirectives.GENERATE_INLINE_ANONYMOUS_FUNCTIONS

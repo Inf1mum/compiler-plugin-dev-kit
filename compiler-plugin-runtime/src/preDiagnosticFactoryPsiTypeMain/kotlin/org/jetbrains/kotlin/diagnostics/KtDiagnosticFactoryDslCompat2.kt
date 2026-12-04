@@ -4,54 +4,54 @@ import org.jetbrains.kotlin.psi.KtElement
 
 context(container: KtDiagnosticsContainer)
 public fun warning0(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory0DelegateProvider = warning0<KtElement>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A> warning1(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory1DelegateProvider<A> = warning1<KtElement, _>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A, B> warning2(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory2DelegateProvider<A, B> = warning2<KtElement, _, _>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A, B, C> warning3(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory3DelegateProvider<A, B, C> =
     warning3<KtElement, _, _, _>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A, B, C, D> warning4(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory4DelegateProvider<A, B, C, D> =
     warning4<KtElement, _, _, _, _>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun error0(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory0DelegateProvider = error0<KtElement>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A> error1(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory1DelegateProvider<A> = error1<KtElement, _>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A, B> error2(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory2DelegateProvider<A, B> = error2<KtElement, _, _>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A, B, C> error3(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory3DelegateProvider<A, B, C> = error3<KtElement, _, _, _>(positioningStrategyKind)
 
 context(container: KtDiagnosticsContainer)
 public fun <A, B, C, D> error4(
-    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT
+    positioningStrategyKind: PositioningStrategyKind = PositioningStrategyKinds.DEFAULT,
 ): DiagnosticFactory4DelegateProvider<A, B, C, D> =
     error4<KtElement, _, _, _, _>(positioningStrategyKind)
 

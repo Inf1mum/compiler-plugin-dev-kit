@@ -76,7 +76,7 @@ private fun DependencySubstitution.useModule(
             DefaultMutableVersionConstraint(version).apply { strictly(version) },
             requested.attributes,
             requested.capabilitySelectors,
-        )
+        ),
     )
 
 internal fun KotlinCompilation<*>.forceKotlinVersion(

@@ -26,7 +26,7 @@ public expect fun TestConfigurationBuilder.commonConfigurationForJsTestCompat()
         ),
 )
 public expect fun TestConfigurationBuilder.setUpDefaultDirectivesForJsBoxTestCompat(
-    parser: FirParser
+    parser: FirParser,
 )
 
 public expect fun createJsBoxTestDelegate(

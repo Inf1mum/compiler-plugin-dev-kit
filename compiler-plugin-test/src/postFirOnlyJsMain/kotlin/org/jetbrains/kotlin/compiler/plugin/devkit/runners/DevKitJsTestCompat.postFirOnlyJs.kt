@@ -35,7 +35,7 @@ public actual fun TestConfigurationBuilder.commonConfigurationForJsTestCompat() 
         ),
 )
 public actual fun TestConfigurationBuilder.setUpDefaultDirectivesForJsBoxTestCompat(
-    parser: FirParser
+    parser: FirParser,
 ) {
     setUpDefaultDirectivesForJsBoxTest(parser)
 }

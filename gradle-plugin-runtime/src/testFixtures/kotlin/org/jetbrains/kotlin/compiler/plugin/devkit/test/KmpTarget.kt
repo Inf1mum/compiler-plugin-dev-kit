@@ -38,8 +38,8 @@ public enum class KmpTarget(public val gradleTargetName: String) {
                     listOf(
                         entries.firstOrNull { it.gradleTargetName == raw }
                             ?: error(
-                                "Unknown $KMP_TARGET_PROPERTY=$raw. Expected one of ${entries.map { it.gradleTargetName }} or `all` or `native_host`."
-                            )
+                                "Unknown $KMP_TARGET_PROPERTY=$raw. Expected one of ${entries.map { it.gradleTargetName }} or `all` or `native_host`.",
+                            ),
                     )
             }
         }

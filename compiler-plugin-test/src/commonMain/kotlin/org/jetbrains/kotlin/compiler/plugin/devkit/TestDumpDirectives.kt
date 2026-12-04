@@ -34,13 +34,13 @@ public object TestDumpDirectives : SimpleDirectivesContainer() {
      */
     public val DUMP_CLASSIFIER: ValueDirective<TestDumpClassifier<*>> by
         valueDirective<TestDumpClassifier<*>>(
-            description = "The test runner classifier for dump files."
+            description = "The test runner classifier for dump files.",
         ) {
             error("DUMP_CLASSIFIER should not be set at the file level")
         }
     public val DUMP_AS_DIFF: SimpleDirective by
         directive(
-            description = "Whether to produce a diff between the expected and actual dump files."
+            description = "Whether to produce a diff between the expected and actual dump files.",
         )
 }
 
@@ -64,7 +64,7 @@ public abstract class TestDumpRoot<out Self : TestDumpRoot<Self>>(public val uni
      * - tests with [Linux] classifier must use dump files with no OS classifier
      */
     public open fun fixedClassifiers(
-        directives: RegisteredDirectives
+        directives: RegisteredDirectives,
     ): List<TestDumpClassifier<Self>>? = null
 }
 
@@ -82,7 +82,7 @@ public interface TestDumpClassifier<out Root : TestDumpRoot<Root>> {
 
 /** Shortcut for declaring a classifier hierarchy of just a single classifier. */
 public abstract class SingleTestDumpClassifier<out Self : SingleTestDumpClassifier<Self>>(
-    uniqueName: String
+    uniqueName: String,
 ) : TestDumpRoot<Self>(uniqueName) {
     public val classifier: TestDumpClassifier<Self> =
         object : TestDumpClassifier<Self> {
@@ -244,7 +244,7 @@ private fun Iterator<TestDumpRoot<*>>.parse(rawClassifier: String): TestDumpClas
 }
 
 private fun independentClassifiers(
-    classifiers: Iterable<TestDumpClassifier<*>>
+    classifiers: Iterable<TestDumpClassifier<*>>,
 ): IndependentClassifiers {
     val roots = mutableSetOf<TestDumpRoot<*>>()
     val independentClassifiers = mutableSetOf<TestDumpClassifier<*>>()
@@ -258,7 +258,7 @@ private fun independentClassifiers(
                 if (root in roots)
                     error(
                         "Invalid $root classifier chain: " +
-                            "$classifier and ${independentClassifiers.single { it.root == root }} are incompatible"
+                            "$classifier and ${independentClassifiers.single { it.root == root }} are incompatible",
                     )
                 roots += root
                 independentClassifiers.add(classifier)
@@ -272,11 +272,11 @@ private fun independentClassifiers(
                             ?.takeUnless { classifier.isCompatibleWith(it) }
                     if (incompatibleClassifier != null)
                         error(
-                            "Invalid $root classifier chain: $classifier and $incompatibleClassifier are incompatible"
+                            "Invalid $root classifier chain: $classifier and $incompatibleClassifier are incompatible",
                         )
                     else
                         error(
-                            "Invalid $root classifier chain: Please add $compatibleWith to the classifier chain"
+                            "Invalid $root classifier chain: Please add $compatibleWith to the classifier chain",
                         )
                 }
                 independentClassifiers.remove(compatibleWith)
@@ -288,7 +288,7 @@ private fun independentClassifiers(
 }
 
 private tailrec fun TestDumpClassifier<*>.fix(
-    fixedClassifiers: Set<TestDumpClassifier<*>>
+    fixedClassifiers: Set<TestDumpClassifier<*>>,
 ): TestDumpClassifier<*>? {
     if (this in fixedClassifiers) return this
     return compatibleWith?.fix(fixedClassifiers)
@@ -326,7 +326,7 @@ public fun Assertions.assertEqualsToDump(
 
     val classifiedDumpFile =
         moduleStructure.getClassifiedDumpFile(
-            if (produceDiff) extension.removeSuffix(".txt") + ".patch" else extension
+            if (produceDiff) extension.removeSuffix(".txt") + ".patch" else extension,
         )
     val originalFullyClassifiedFile = classifiedDumpFile.originalFullyClassifiedFile
     val fullyClassifiedFile = classifiedDumpFile.fullyClassifiedFile
@@ -374,7 +374,7 @@ public fun Assertions.assertEqualsToDump(
         // Sanity check: patch application must result in the actual dump
         if (produceDiff && actualDumpOrPatch.isNotEmpty())
             checkTestInfrastructure(
-                applyPatch(defaultDump, actualDumpOrPatch) == actualDump.sanitize()
+                applyPatch(defaultDump, actualDumpOrPatch) == actualDump.sanitize(),
             ) {
                 "Unable to reconstruct classified dump from patch: ${fullyClassifiedFile.absolutePath}"
             }

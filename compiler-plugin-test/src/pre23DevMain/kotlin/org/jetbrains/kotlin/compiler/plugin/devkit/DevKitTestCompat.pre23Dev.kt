@@ -24,7 +24,7 @@ public object DisableFirDumpHandlerDirectives : SimpleDirectivesContainer() {
             It could be useful, for example, if there are JVM and JS tests configured, and dumps between are
             slightly different due to differences in stdlib actualization.
         """
-                    .trimIndent()
+                    .trimIndent(),
         )
 }
 
@@ -43,7 +43,7 @@ public class TagsGeneratorCheckerCompat(testServices: TestServices) :
     public val underlying: TagsGeneratorChecker = TagsGeneratorChecker(testServices)
 
     override fun suppressIfNeeded(
-        failedAssertions: List<WrappedException>
+        failedAssertions: List<WrappedException>,
     ): List<WrappedException> = underlying.suppressIfNeeded(failedAssertions)
 
     override val order: Order
@@ -71,5 +71,5 @@ public class TagsGeneratorCheckerCompat(testServices: TestServices) :
         ),
 )
 public actual fun NoIrCompilationErrorsHandlerCompat(
-    testServices: TestServices
+    testServices: TestServices,
 ): BackendInputHandler<IrBackendInput> = NoIrCompilationErrorsHandler(testServices)

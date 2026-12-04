@@ -5,6 +5,6 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 
 public interface DevKitComponentRegistrar {
     public fun CompilerPluginRegistrar.ExtensionStorage.registerExtensions(
-        configuration: CompilerConfiguration
+        configuration: CompilerConfiguration,
     )
 }

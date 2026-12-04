@@ -31,7 +31,7 @@ import org.jetbrains.kotlin.test.services.TestServices
     level = DeprecationLevel.ERROR,
     replaceWith =
         ReplaceWith(
-            "object: AfterAnalysisCheckerCompat() { override fun check(thereWereFailures: Boolean) { check(testServices, thereWereFailures) } }"
+            "object: AfterAnalysisCheckerCompat() { override fun check(thereWereFailures: Boolean) { check(testServices, thereWereFailures) } }",
         ),
 )
 public expect fun afterAnalysisChecker(
@@ -218,7 +218,7 @@ public expect fun TestConfigurationBuilder.registerTagsGeneratorChecker()
         ),
 )
 public expect fun NoIrCompilationErrorsHandlerCompat(
-    testServices: TestServices
+    testServices: TestServices,
 ): BackendInputHandler<IrBackendInput>
 
 public expect val DISABLE_GENERATED_FIR_TAGS: SimpleDirective

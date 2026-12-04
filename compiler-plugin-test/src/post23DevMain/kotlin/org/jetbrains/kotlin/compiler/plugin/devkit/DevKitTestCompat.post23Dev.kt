@@ -33,5 +33,5 @@ public actual fun TestConfigurationBuilder.registerTagsGeneratorChecker() {
         ),
 )
 public actual fun NoIrCompilationErrorsHandlerCompat(
-    testServices: TestServices
+    testServices: TestServices,
 ): BackendInputHandler<IrBackendInput> = NoIrCompilationErrorsHandler(testServices)

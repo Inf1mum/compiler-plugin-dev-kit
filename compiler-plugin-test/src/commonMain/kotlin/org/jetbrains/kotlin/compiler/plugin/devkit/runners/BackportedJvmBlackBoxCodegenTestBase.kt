@@ -86,7 +86,7 @@ public abstract class BackportedJvmBlackBoxCodegenTestBase(
 
 /** Adds IR and Bytecode dump handlers to the test */
 public fun TestConfigurationBuilder.configureDumpHandlersForCodegenTestDevKit(
-    includeAllDumpHandlers: Boolean = true
+    includeAllDumpHandlers: Boolean = true,
 ) {
     configureIrHandlersStep {
         useHandlers(

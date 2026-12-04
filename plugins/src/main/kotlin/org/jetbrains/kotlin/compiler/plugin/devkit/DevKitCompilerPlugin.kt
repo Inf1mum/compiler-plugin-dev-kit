@@ -82,7 +82,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
         objects.property(
             provider {
                 if (isPlugin) error("componentRegistrar must be set") else null
-            }
+            },
         )
 
     /** The fq-name of the class that implements `DevKitCommandLineProcessor` */
@@ -90,7 +90,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
         objects.property(
             provider {
                 if (isPlugin) error("commandLineProcessor must be set") else null
-            }
+            },
         )
 
     /**
@@ -172,7 +172,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
                                 "${generatedClassesPackage.get()}.DevKitProcessor",
                             )
                     }
-                }
+                },
             )
         }
 
@@ -234,7 +234,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
             // That causes IDE sync to be very slow, and to break when there's compilation errors
             val compileClasspath =
                 configurations.getByName(
-                    surrogateTarget.mainCompilation.compileDependencyConfigurationName
+                    surrogateTarget.mainCompilation.compileDependencyConfigurationName,
                 )
             attributes.addAllLater(compileClasspath.attributes)
             kotlinExtension.sourceSets.configureEach {
@@ -420,7 +420,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
             provider {
                 klibs.files.mapNotNull(::klibCompilerVersion).maxOrNull()
                     ?: testAgainst.minOf { it.version }
-            }
+            },
         )
 
     /** Configure libraries that test data files can use */
@@ -642,7 +642,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
         val generateEntryPointSource =
             tasks.register<GenerateEntryPointSource>("generateEntryPointSource") {
                 outputDir.set(
-                    layout.buildDirectory.dir("compiler-plugin-devkit/generated-entrypoint")
+                    layout.buildDirectory.dir("compiler-plugin-devkit/generated-entrypoint"),
                 )
                 packageName.set(generatedClassesPackage)
                 pluginId.set(this@DevKitCompilerConfigExtension.pluginId)
@@ -651,7 +651,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
                 processorClass.set(commandLineProcessor)
             }
         entryPointCompilation.defaultSourceSet.kotlin.srcDir(
-            generateEntryPointSource.flatMap { it.outputDir }
+            generateEntryPointSource.flatMap { it.outputDir },
         )
         // Adapted from
         // https://github.com/infix-de/testBalloon/blob/main/testBalloon-compiler-plugin/build.gradle.kts
@@ -660,7 +660,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
                 project.configurations.resolvable("includedDependencies") {
                     val from =
                         project.configurations.getByName(
-                            surrogateTarget.mainCompilation.runtimeDependencyConfigurationName
+                            surrogateTarget.mainCompilation.runtimeDependencyConfigurationName,
                         )
                     extendsFrom(from)
                     attributes.addAllLater(from.attributes)
@@ -679,7 +679,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
                     isCanBeConsumed = false
                     val from =
                         project.configurations.getByName(
-                            surrogateTarget.mainCompilation.runtimeDependencyConfigurationName
+                            surrogateTarget.mainCompilation.runtimeDependencyConfigurationName,
                         )
                     attributes.addAllLater(from.attributes)
 
@@ -702,7 +702,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
                         includedDependencies().elements().map {
                             archiveOperations.zipTree(it.asFile)
                         }
-                    }
+                    },
                 ) {
                     eachFile {
                         // find the "expandedDir" that the fileTree uses (of the form zip-<hash>)
@@ -737,7 +737,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
                 from(
                     provider {
                         includedEntryPoint.elements().map { archiveOperations.zipTree(it.asFile) }
-                    }
+                    },
                 ) {
                     exclude("$PLUGIN_PATH/")
                     exclude("META-INF/MANIFEST.MF")
@@ -919,7 +919,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
             implementation(
                 addRuntimeDependency.ifTrue {
                     "$DEV_KIT_GROUP:compiler-plugin-runtime:$DEV_KIT_VERSION"
-                }
+                },
             )
         }
         commonTestFixtures.dependencies {
@@ -940,12 +940,12 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
             api(
                 addRuntimeDependency.ifTrue {
                     "$DEV_KIT_GROUP:compiler-plugin-runtime:$DEV_KIT_VERSION"
-                }
+                },
             )
             api(
                 addRuntimeDependency.ifTrue {
                     "$DEV_KIT_GROUP:compiler-plugin-test:$DEV_KIT_VERSION"
-                }
+                },
             )
         }
 
@@ -953,7 +953,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
             api(
                 addRuntimeDependency.ifTrue {
                     "$DEV_KIT_GROUP:compiler-plugin-test-generator:$DEV_KIT_VERSION"
-                }
+                },
             )
         }
 
@@ -962,7 +962,7 @@ internal constructor(project: Project, private val isPlugin: Boolean) :
             compileOnly(
                 addRuntimeDependency.ifTrue {
                     "$DEV_KIT_GROUP:compiler-plugin-runtime:$DEV_KIT_VERSION"
-                }
+                },
             )
         }
         dependencies.components.withModule("org.jetbrains.kotlin:kotlin-compiler-tests-for-ide") {

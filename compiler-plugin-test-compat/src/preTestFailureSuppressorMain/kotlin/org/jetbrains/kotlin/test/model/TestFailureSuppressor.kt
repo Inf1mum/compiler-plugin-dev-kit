@@ -16,7 +16,7 @@ public abstract class SimpleTestFailureSuppressor(testServices: TestServices) :
     public abstract fun testIsMuted(): Boolean
 
     final override fun suppressIfNeeded(
-        failedAssertions: List<WrappedException>
+        failedAssertions: List<WrappedException>,
     ): List<WrappedException> {
         if (failedAssertions.isEmpty())
             try {
@@ -47,7 +47,7 @@ public abstract class TestFailureSuppressorBySingleDirective(
     override fun checkIfTestShouldBeUnmuted() {
         if (testIsMuted()) {
             throw AssertionError(
-                "Test contains $suppressDirective directive but no errors was reported. Please remove the directive"
+                "Test contains $suppressDirective directive but no errors was reported. Please remove the directive",
             )
         }
     }
