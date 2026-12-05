@@ -7,9 +7,9 @@ package org.jetbrains.kotlin.compiler.plugin.devkit.runners
 import org.jetbrains.kotlin.js.test.converters.Fir2IrCliWebFacade
 import org.jetbrains.kotlin.js.test.converters.FirCliWebFacade
 import org.jetbrains.kotlin.js.test.converters.FirKlibSerializerCliWebFacade
-import org.jetbrains.kotlin.js.test.fir.setupDefaultDirectivesForFirJsBoxTest
 import org.jetbrains.kotlin.js.test.ir.AbstractJsBlackBoxCodegenTestBase
-import org.jetbrains.kotlin.js.test.ir.commonConfigurationForJsTest
+import org.jetbrains.kotlin.js.test.runners.commonConfigurationForJsTest
+import org.jetbrains.kotlin.js.test.runners.setUpDefaultDirectivesForJsBoxTest
 import org.jetbrains.kotlin.test.Constructor
 import org.jetbrains.kotlin.test.FirParser
 import org.jetbrains.kotlin.test.TargetBackend
@@ -23,19 +23,32 @@ import org.jetbrains.kotlin.test.model.FrontendFacade
 import org.jetbrains.kotlin.test.model.FrontendKinds
 import org.jetbrains.kotlin.test.runners.AbstractKotlinCompilerTest
 
+@Deprecated(
+    "Use the real commonConfigurationForJsTest instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "commonConfigurationForJsTest()",
+            "org.jetbrains.kotlin.js.test.runners.commonConfigurationForJsTest",
+        ),
+)
 public actual fun TestConfigurationBuilder.commonConfigurationForJsTestCompat() {
-    commonConfigurationForJsTest(
-        targetFrontend = FrontendKinds.FIR,
-        frontendFacade = ::FirCliWebFacade,
-        frontendToIrConverter = ::Fir2IrCliWebFacade,
-        serializerFacade = ::FirKlibSerializerCliWebFacade,
-    )
+    commonConfigurationForJsTest()
 }
 
+@Deprecated(
+    "Use the real setUpDefaultDirectivesForJsBoxTest instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "setUpDefaultDirectivesForJsBoxTest(parser)",
+            "org.jetbrains.kotlin.js.test.runners.setUpDefaultDirectivesForJsBoxTest",
+        ),
+)
 public actual fun TestConfigurationBuilder.setUpDefaultDirectivesForJsBoxTestCompat(
-    parser: FirParser
+    parser: FirParser,
 ) {
-    setupDefaultDirectivesForFirJsBoxTest(parser)
+    setUpDefaultDirectivesForJsBoxTest(parser)
 }
 
 public actual fun createJsBoxTestDelegate(

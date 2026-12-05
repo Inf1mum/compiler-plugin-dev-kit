@@ -19,25 +19,65 @@ import org.jetbrains.kotlin.test.frontend.fir.handlers.FirAnalysisHandler
 import org.jetbrains.kotlin.test.model.AfterAnalysisChecker
 import org.jetbrains.kotlin.test.model.BackendInputHandler
 import org.jetbrains.kotlin.test.model.ServicesAndDirectivesContainer
+import org.jetbrains.kotlin.test.model.TestFailureSuppressor
 import org.jetbrains.kotlin.test.model.TestFile
 import org.jetbrains.kotlin.test.model.TestModule
 import org.jetbrains.kotlin.test.services.TestPhase
 import org.jetbrains.kotlin.test.services.TestService
 import org.jetbrains.kotlin.test.services.TestServices
 
+@Deprecated(
+    "use AfterAnalysisCheckerCompat",
+    level = DeprecationLevel.ERROR,
+    replaceWith =
+        ReplaceWith(
+            "object: AfterAnalysisCheckerCompat() { override fun check(thereWereFailures: Boolean) { check(testServices, thereWereFailures) } }",
+        ),
+)
 public expect fun afterAnalysisChecker(
     testServices: TestServices,
     directives: List<DirectivesContainer>?,
     check: context(TestServices) (thereWereFailures: Boolean) -> Unit,
 ): AfterAnalysisChecker
 
-public expect fun TestConfigurationBuilder.useFailureSuppressorsCompat(
+@Deprecated(
+    "this call might fail at runtime because its type doesn't match `TestFailureSuppressor`",
+    level = DeprecationLevel.ERROR,
+    replaceWith =
+        ReplaceWith(
+            "useFailureSuppressorsCompat(suppressors = checkers as Array<Constructor<TestFailureSuppressor>>, insertAtFirst = insertAtFirst)",
+            "org.jetbrains.kotlin.test.Constructor",
+            "org.jetbrains.kotlin.test.model.TestFailureSuppressor",
+        ),
+)
+@JvmName("useFailureSuppressorsCompatBad")
+public fun TestConfigurationBuilder.useFailureSuppressorsCompat(
     vararg checkers: Constructor<ServicesAndDirectivesContainer>,
+    insertAtFirst: Boolean = false,
+) {
+    @Suppress("UNCHECKED_CAST", "KotlinConstantConditions")
+    useFailureSuppressorsCompat(
+        suppressors = checkers as Array<Constructor<TestFailureSuppressor>>,
+        insertAtFirst = insertAtFirst,
+    )
+}
+
+public expect fun TestConfigurationBuilder.useFailureSuppressorsCompat(
+    vararg suppressors: Constructor<TestFailureSuppressor>,
     insertAtFirst: Boolean = false,
 )
 
 public expect fun RegisteredDirectivesBuilder.firIdenticalCompat()
 
+@Deprecated(
+    "Use the real `setupJvmPipelineSteps` instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "setupJvmPipelineSteps(parser)",
+            "org.jetbrains.kotlin.test.configuration.setupJvmPipelineSteps",
+        ),
+)
 public expect fun TestConfigurationBuilder.setupJvmPipelineSteps(parser: FirParser)
 
 /**
@@ -54,6 +94,15 @@ public expect fun TestConfigurationBuilder.setupJvmPipelineSteps(parser: FirPars
  * Use it instead of [check]/[error] for asserting test-infrastructure invariants when the resulting
  * failure could be processed by failure suppressors.
  */
+@Deprecated(
+    "Use the real TestInfrastructureException instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "TestInfrastructureException(message, cause)",
+            "org.jetbrains.kotlin.test.TestInfrastructureException",
+        ),
+)
 public expect fun TestInfrastructureException(
     message: String,
     cause: Throwable? = null,
@@ -61,7 +110,7 @@ public expect fun TestInfrastructureException(
 
 /**
  * Checks that the source elements of FIR declarations in the analyzed FIR files are distinct. See
- * [checkDistinctSourceElements] for more information.
+ * [org.jetbrains.kotlin.test.frontend.fir.checkDistinctSourceElements] for more information.
  *
  * The handler checks FIR files *after* analysis, which means that FIR elements have already been
  * transformed. The tree might be different compared to its raw state, so the checker might not
@@ -71,12 +120,39 @@ public expect fun TestInfrastructureException(
  *
  * See `LLDistinctSourceElementsChecker` for the corresponding Analysis API checker.
  */
+@Deprecated(
+    "Use real FirDistinctSourceElementsHandler",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "FirDistinctSourceElementsHandler(testServices)",
+            "org.jetbrains.kotlin.test.frontend.fir.handlers.FirDistinctSourceElementsHandler",
+        ),
+)
 public expect fun FirDistinctSourceElementsHandler(testServices: TestServices): FirAnalysisHandler
 
+@Deprecated(
+    "Use ::LibraryProvider directly instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "::LibraryProvider",
+            "org.jetbrains.kotlin.test.services.LibraryProvider",
+        ),
+)
 public expect val libraryProviderCtor: Constructor<TestService>?
 
 public expect val backendTestPhase: TestPhase
 
+@Deprecated(
+    "Use the real JvmCodegenDirectives instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "JvmCodegenDirectives",
+            "org.jetbrains.kotlin.test.directives.JvmCodegenDirectives",
+        ),
+)
 public expect object JvmCodegenDirectivesCompat : SimpleDirectivesContainer {
     public val JAVAC_OPTIONS: StringDirective
 
@@ -132,8 +208,17 @@ public expect val DisableFirDumpHandlerContainer: SimpleDirectivesContainer
 
 public expect fun TestConfigurationBuilder.registerTagsGeneratorChecker()
 
+@Deprecated(
+    "Use the real NoIrCompilationErrorsHandler instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "NoIrCompilationErrorsHandler(testServices)",
+            "org.jetbrains.kotlin.test.backend.handlers.NoIrCompilationErrorsHandler",
+        ),
+)
 public expect fun NoIrCompilationErrorsHandlerCompat(
-    testServices: TestServices
+    testServices: TestServices,
 ): BackendInputHandler<IrBackendInput>
 
 public expect val DISABLE_GENERATED_FIR_TAGS: SimpleDirective

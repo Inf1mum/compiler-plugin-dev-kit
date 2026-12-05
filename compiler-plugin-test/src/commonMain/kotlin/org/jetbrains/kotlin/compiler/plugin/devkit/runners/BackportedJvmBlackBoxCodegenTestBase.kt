@@ -5,10 +5,8 @@
 
 package org.jetbrains.kotlin.compiler.plugin.devkit.runners
 
-import org.jetbrains.kotlin.compiler.plugin.devkit.JvmCodegenDirectivesCompat.REQUIRES_SEPARATE_PROCESS
 import org.jetbrains.kotlin.compiler.plugin.devkit.handlers.BackportedFirDumpHandler
 import org.jetbrains.kotlin.compiler.plugin.devkit.handlers.BackportedIrTextDumpHandler
-import org.jetbrains.kotlin.compiler.plugin.devkit.setupJvmPipelineSteps
 import org.jetbrains.kotlin.compiler.plugin.devkit.useFailureSuppressorsCompat
 import org.jetbrains.kotlin.test.FirParser
 import org.jetbrains.kotlin.test.TargetBackend
@@ -24,6 +22,8 @@ import org.jetbrains.kotlin.test.builders.configureJvmArtifactsHandlersStep
 import org.jetbrains.kotlin.test.configuration.configureBlackBoxTestSettings
 import org.jetbrains.kotlin.test.configuration.configureCommonHandlersForBoxTest
 import org.jetbrains.kotlin.test.configuration.configureJvmBoxCodegenSettings
+import org.jetbrains.kotlin.test.configuration.setupJvmPipelineSteps
+import org.jetbrains.kotlin.test.directives.JvmCodegenDirectives.REQUIRES_SEPARATE_PROCESS
 import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives.JDK_KIND
 import org.jetbrains.kotlin.test.directives.configureFirParser
 import org.jetbrains.kotlin.test.directives.model.RegisteredDirectives
@@ -86,7 +86,7 @@ public abstract class BackportedJvmBlackBoxCodegenTestBase(
 
 /** Adds IR and Bytecode dump handlers to the test */
 public fun TestConfigurationBuilder.configureDumpHandlersForCodegenTestDevKit(
-    includeAllDumpHandlers: Boolean = true
+    includeAllDumpHandlers: Boolean = true,
 ) {
     configureIrHandlersStep {
         useHandlers(

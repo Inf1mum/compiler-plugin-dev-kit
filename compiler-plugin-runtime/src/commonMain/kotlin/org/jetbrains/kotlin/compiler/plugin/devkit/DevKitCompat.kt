@@ -2,11 +2,43 @@ package org.jetbrains.kotlin.compiler.plugin.devkit
 
 import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.KtSourceElement
+import org.jetbrains.kotlin.KtSourceElementOffsetStrategy as CompilerOffsetStrategy
+
+@Deprecated("Binary compatibility", level = DeprecationLevel.HIDDEN)
+@Suppress("DEPRECATION")
+public expect fun KtSourceElement.fakeElementCompat(
+    newKind: KtFakeSourceElementKind,
+    offsetStrategy: KtSourceElementOffsetStrategy = KtSourceElementOffsetStrategy.Default,
+): KtSourceElement
+
+@Deprecated(
+    "Use the overload that takes the compiler's KtSourceElementOffsetStrategy instead",
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
+public fun KtSourceElement.fakeElementCompat(
+    newKind: KtFakeSourceElementKind,
+    offsetStrategy: KtSourceElementOffsetStrategy,
+): KtSourceElement =
+    fakeElementCompat(
+        newKind,
+        when (offsetStrategy) {
+            KtSourceElementOffsetStrategy.Default -> CompilerOffsetStrategy.Default
+            is KtSourceElementOffsetStrategy.Custom.Delegated ->
+                CompilerOffsetStrategy.Custom.Delegated(
+                    offsetStrategy.startOffsetAnchor,
+                    offsetStrategy.endOffsetAnchor,
+                )
+
+            is KtSourceElementOffsetStrategy.Custom.Initialized ->
+                CompilerOffsetStrategy.Custom.Initialized(startOffset, endOffset)
+        },
+    )
 
 /** Compatibility function for [KtSourceElement.fakeElement] */
 public expect fun KtSourceElement.fakeElementCompat(
     newKind: KtFakeSourceElementKind,
-    offsetStrategy: KtSourceElementOffsetStrategy = KtSourceElementOffsetStrategy.Default,
+    offsetStrategy: CompilerOffsetStrategy = CompilerOffsetStrategy.Default,
 ): KtSourceElement
 
 /**
@@ -24,5 +56,23 @@ public expect fun pluginGeneratedSourceElementKind(marker: Any? = null): KtFakeS
  */
 public fun KtSourceElement.pluginGenerated(
     marker: Any? = null,
+    offsetStrategy: CompilerOffsetStrategy = CompilerOffsetStrategy.Default,
+): KtSourceElement = fakeElementCompat(pluginGeneratedSourceElementKind(marker), offsetStrategy)
+
+@Suppress("DEPRECATION")
+@Deprecated("Binary compatibility", level = DeprecationLevel.HIDDEN)
+public fun KtSourceElement.pluginGenerated(
+    marker: Any? = null,
     offsetStrategy: KtSourceElementOffsetStrategy = KtSourceElementOffsetStrategy.Default,
+): KtSourceElement = fakeElementCompat(pluginGeneratedSourceElementKind(marker), offsetStrategy)
+
+@Suppress("DEPRECATION")
+@Deprecated(
+    "Use the overload that takes the compiler's KtSourceElementOffsetStrategy instead",
+    level = DeprecationLevel.WARNING,
+)
+@JvmName("pluginGeneratedNonDefault")
+public fun KtSourceElement.pluginGenerated(
+    marker: Any? = null,
+    offsetStrategy: KtSourceElementOffsetStrategy,
 ): KtSourceElement = fakeElementCompat(pluginGeneratedSourceElementKind(marker), offsetStrategy)

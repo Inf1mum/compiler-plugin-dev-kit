@@ -165,7 +165,7 @@ internal fun KotlinMultiplatformExtension.createDevKitTarget(
 ) = createExternalKotlinTarget {
     if (version.toKotlinVersion() < MIN_SUPPORTED_VERSION)
         error(
-            "Unsupported Kotlin version: $version. Please use a version >= $MIN_SUPPORTED_VERSION"
+            "Unsupported Kotlin version: $version. Please use a version >= $MIN_SUPPORTED_VERSION",
         )
     targetName = version.versionName
     platformType = KotlinPlatformType.jvm
@@ -196,7 +196,7 @@ internal fun KotlinMultiplatformExtension.createDevKitTarget(
         listOf(apiElements, apiElementsPublished).forEach {
             it.configure { target, configuration ->
                 configuration.extendsFrom(
-                    configurations.named(target.mainCompilation.apiConfigurationName)
+                    configurations.named(target.mainCompilation.apiConfigurationName),
                 )
             }
         }
@@ -214,7 +214,7 @@ internal fun KotlinMultiplatformExtension.createDevKitTarget(
             registerDependencyResolver(
                 resolver =
                     IdeMultiVersionCompilationBinaryDependencyResolver(
-                        preferredVersionForIdeImport
+                        preferredVersionForIdeImport,
                     ),
                 constraint = KotlinSourceSet::isDevKitSourceSet,
                 phase = IdeMultiplatformImport.DependencyResolutionPhase.BinaryDependencyResolution,
@@ -315,7 +315,7 @@ internal open class DevKitCompilationsTestRunSource(
             files(
                 (testCompilations + classpathCompilations).distinct().map {
                     it.output.allOutputs + it.runtimeDependencyFiles
-                }
+                },
             )
 }
 

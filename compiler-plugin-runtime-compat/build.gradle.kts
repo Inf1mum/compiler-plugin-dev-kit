@@ -28,7 +28,16 @@ pluginDevKit {
         testAgainst(it, forIde = false)
     }
     versionHierarchy {
+        split("2.5.20-dev-6566", "PositioningStrategyKind")
+        split("2.5.0-dev-1109", "ConeTypeParameterRefactor")
+        pre("2.4.20-dev-2942", "preMessageCollectorAccess")
+        split("2.4.0-dev-2491", "IrDiagnosticContext")
+        pre("2.4.0-dev-1193", "preWithSession")
+        pre("2.4.0-dev-1126", "preSessionlessAnnotationUtils")
+        pre("2.3.20-dev-5117", "preDeclarationFinder")
+        pre("2.3.20-dev-1557", "preClassIdBasedLocality")
         preDev(2, 3, 20, "preIrAnnotationAndFirNamedFunction")
+        pre("2.3.0-dev-183", "preKtSourceElementOffsetStrategy")
         preDev(2, 3, "preSymbolUtils")
         groupVersions("preSourcelessDiagnostics") {
             it < KotlinToolingVersion("2.2.20-dev-6624") ||

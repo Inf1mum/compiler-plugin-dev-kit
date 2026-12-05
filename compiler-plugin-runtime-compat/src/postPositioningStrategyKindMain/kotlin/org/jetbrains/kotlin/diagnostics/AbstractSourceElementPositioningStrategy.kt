@@ -1,0 +1,3 @@
+package org.jetbrains.kotlin.diagnostics
+
+public typealias AbstractSourceElementPositioningStrategy = PositioningStrategyKind

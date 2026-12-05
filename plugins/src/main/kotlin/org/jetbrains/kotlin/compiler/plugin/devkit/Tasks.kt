@@ -142,7 +142,7 @@ internal abstract class GenerateEntryPointSource : DefaultTask() {
                     .replace("__PLUGIN_ID__", pluginId.get())
                     .replace("__CLASS_LOADER_ID__", classLoaderId.get())
                     .replace("__REGISTRAR_CLASS__", registrarClass.get())
-                    .replace("__PROCESSOR_CLASS__", processorClass.get())
+                    .replace("__PROCESSOR_CLASS__", processorClass.get()),
             )
     }
 }

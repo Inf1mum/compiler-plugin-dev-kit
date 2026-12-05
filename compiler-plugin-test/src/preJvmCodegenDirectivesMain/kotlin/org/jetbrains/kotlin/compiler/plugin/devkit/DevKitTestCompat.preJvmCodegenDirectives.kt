@@ -6,4 +6,13 @@ package org.jetbrains.kotlin.compiler.plugin.devkit
 
 import org.jetbrains.kotlin.test.directives.CodegenTestDirectives
 
+@Deprecated(
+    "Use the real JvmCodegenDirectives instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "JvmCodegenDirectives",
+            "org.jetbrains.kotlin.test.directives.JvmCodegenDirectives",
+        ),
+)
 public actual typealias JvmCodegenDirectivesCompat = CodegenTestDirectives

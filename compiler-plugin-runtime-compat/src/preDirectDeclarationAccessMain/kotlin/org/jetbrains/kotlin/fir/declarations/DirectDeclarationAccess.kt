@@ -24,6 +24,6 @@ package org.jetbrains.kotlin.fir.declarations
  */
 @RequiresOptIn(
     message =
-        "Please use FirClass(Symbol).processAllDeclarations or similar functions instead, see also KDoc of DirectDeclarationsAccess"
+        "Please use FirClass(Symbol).processAllDeclarations or similar functions instead, see also KDoc of DirectDeclarationsAccess",
 )
 public annotation class DirectDeclarationsAccess

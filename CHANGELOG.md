@@ -12,9 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
 ### Added
 
-- The DevKit supports newly released Kotlin versions, including `2.5.0-RC2`, and `dev` builds up to `2.5.20-dev-6103`.
+- The DevKit supports newly released Kotlin versions, including `2.5.0`, and `dev` builds up to `2.5.20-dev-7220`.
 - The DevKit supports Kotlin 2.2.0+ and IDE 2025.1+, including backported declarations:
     - `SessionHolder` and `ScopeAndSessionHolder` interfaces, with `fullyExpandedType` contextual overloads
     - `K1Deprecation` and `DirectDeclarationAccess` opt-in annotations
@@ -27,17 +29,79 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
     - `SpecHelpersSourceFilesProvider` constructor without `baseDir`
     - `TestPhase` type alias
 - A [multiversioning guide](./docs/multiversioning/0-multiversioning.md)
+- `pluginId`, `classLoaderId`, and `generatedClassesPackage` properties to replace the all-encompassing `pluginPackage`.
+    - Using `classLoaderId` allows cross-plugin interaction (#66)! 
+- Backported `DeclarationFinder` to pre-2.3.20, with convenience *properties* `finderForBuiltins` and `finderForSource`,
+  and compatibility methods `finderForBuiltinsCompat` and `finderForSourceCompat` that closely match the API (#108)
+    - This does not backport the IC semantics, though. #141 tracks such future work
+- `FirAnnotation.get*Argument` contextual overloads pre-2.4.0 (#120):
+    - `getBooleanArgument`
+    - `getStringArgument`
+    - `getStringArrayArgument`
+    - `getKClassArgument`
+- Compatibility typealiases for positioning strategy classes that were renamed in `2.5.20-dev-6566`:
+  `AbstractSourceElementPositioningStrategy`, `SourceElementPositioningStrategy` and
+  `SourceElementPositioningStrategies`, and backports of the new names `PositioningStrategyKind` and
+  `PositioningStrategyKinds` (#130).
+- `IrDiagnosticReporter.atCompat` with a `sourceElement` parameter (#133)
+- An `IrDiagnosticContext` alias in `org.jetbrains.kotlin.compiler.plugin.devkit`, resolving to
+  `KtDiagnosticReporterWithContext.DiagnosticContextImpl` pre-2.4.0, and `IrDiagnosticReporter.IrDiagnosticContext` in
+  2.4.0+
+- Backported `psiType`-less declarations to pre-`2.5.20-dev-5653`:
+    - `KtDiagnosticFactory<n>`
+    - `warning<n>` and `error<n>` (`strongWarning<n>` to come in #140)
+    - `DiagnosticFactory<n>DelegateProvider`
+- Forward-ported `psiType` declarations to post-`2.5.20-dev-5653`, with apt deprecations:
+    - `KtDiagnosticFactory<n>`
+    - `DiagnosticFactory<n>DelegateProvider`
+- Backported `MessageCollectorAccess` (#104) and `ClassIdBasedLocality` so they can be used for opt-ins on all versions
+- Backported `withSession`
+- `delegatingDiagnosticReporter` for filtering or modifying diagnostics across versions
+- Compatibility typealiases for `ConeTypeParameterLookupTag`, and `ConeTypeParameterLookupTag.symbolCompat` for its
+  `symbol` property
+- `AfterAnalysisCheckerCompat`, providing `check(thereWereFailures: Boolean) on all platforms`
+- Compatibility typealias for `TestFailureSuppressor`, and backported `TestFailureSuppressorBySingleDirective` and
+  `SimpleTestFailureSuppressor`
+- Backport `setupJvmPipelineSteps`
+- Backport `TestInfrastructureException`, `checkTestInfrastructure`, `testInfraError`
+- Backport `FirDistinctSourceElementsHandler` (as a no-op)
+- Backport `NoIrCompilationErrorsHandler`, a typealias to `NoFir2IrCompilationErrorsHandler`
+- Backport `JvmCodegenDirectives`, passing through to `CodegenTestDirectives`.
+- Forward-port `LibraryProvider` test service (as a no-op)
+- Backport `commonConfigurationForJsTest` and `setUpDefaultDirectivesForJsBoxTest`
+- Backport `KtSourceElementOffsetStrategy` and `fakeElement`.
+- `fakeElementCompat` and `pluginGenerated` overloads taking the compiler's `KtSourceElementOffsetStrategy`.
+
+### Deprecated
+
+- `pluginPackage`, which is now split into `pluginId`, `classLoaderId`, and `generatedClassesPackage`.
+- `afterAnalysisChecker`. It always ignored its `directives` parameter, and provided `TestServices` as a context. Both
+  are very weird choices. Use `AfterAnalysisCheckerCompat` instead
+- `useFailureSuppressorsCompat` was too permissive: it accepted any `ServicesAndDirectivesContainer`. It's now
+  deprecated, with an overload taking `TestFailureSuppressor` as a replacement
+- Test compatibility functions were deprecated, in favor of using a direct backport (i.e. having the declaration in its
+  package):
+    - `setupJvmPipelineSteps`
+    - `TestInfrastructureException`, `checkTestInfrastructure`, `testInfraError`
+    - `FirDistinctSourceElementsHandler`
+    - `NoIrCompilationErrorsHandlerCompat`
+    - `JvmCodegenDirectivesCompat`
+    - `libraryProviderCtor`
+    - `commonConfigurationForJsTestCompat` and `setUpDefaultDirectivesForJsBoxTestCompat`
+- `fakeElementCompat`, in favor of a new overload taking the compiler's `KtSourceElementOffsetStrategy`. The function
+  remains binary-compatible and source-compatible
+- The devkit's `KtSourceElementOffsetStrategy` copy, in favor of the compiler's class
 
 ### Fixed
 
 - IDE sync improvements:
-    - The DevKit now registers the IDE import dependency resolvers once for each project, not once for each target. The duplicate
-      registrations slowed IDE sync.
-    - IDE import's knowledge a local compiler library is faster and never stale. Previously, the information
-      was read from the JAR of the compiler library, without declaring an explicit dependency on it. Now, the information is
+    - The DevKit now registers the IDE import dependency resolvers once for each project, not once for each target. The
+      duplicate registrations slowed IDE sync.
+    - IDE import's knowledge a local compiler library is faster and never stale. Previously, the information was read
+      from the JAR of the compiler library, without declaring an explicit dependency on it. Now, the information is
       provided using an extra (local-only) artifact that IDE import explicitly depends on.
-    - The POM of `kotlin-compiler-tests-for-ide` declares unpublished test framework modules (which it embeds anyway). These
-      missing modules slowed down IDE dependency resolution, so the DevKit now excludes them (#121).
+    - The POM of `kotlin-compiler-tests-for-ide` declares unpublished test framework modules (which it embeds anyway).
+      These missing modules slowed down IDE dependency resolution, so the DevKit now excludes them (#121).
 
 ## [0.1.0] - 2026-11-20
 
@@ -77,5 +141,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The functional-test setup of `gradle-plugin` now registers plugin dependencies declared in the same build and in the
   root build, not only in included builds (#105).
 
-[Unreleased]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Kotlin/compiler-plugin-dev-kit/compare/v0.0.4-dev-377...v0.1.0

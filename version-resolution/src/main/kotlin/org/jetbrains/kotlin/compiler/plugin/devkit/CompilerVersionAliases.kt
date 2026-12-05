@@ -13,21 +13,34 @@ public object CompilerVersionAliases {
     private val ANDROID_STUDIO_DEV_REGEX = Regex("""^(\d+\.\d+)\.255-dev-\d+$""")
 
     /**
-     * The `dev` build this version's IDE branch was cut from, as closely as the recorded IDE builds
-     * pin it down: what the newest IDE build of the same baseline shipped before that line moved
-     * onto `-ij` builds. Null when no recorded build of the baseline predates the branch.
+     * The `dev` build this version's IDE branch was cut from; worked out by looking at IDE versions
+     * from the same baseline, and finding the latest non-ij version
      */
     public val IdeBuildNumber.ideBranchPoint: KotlinToolingVersion?
         get() {
             return BUILT_IN_COMPILER_VERSION_ALIASES.entries
                 .filter { (build, shipped) ->
                     build.baselineVersion == baselineVersion &&
-                        build < this &&
+                        build <= this &&
                         shipped.isDev &&
                         !shipped.isIdeBuild
                 }
                 .maxByOrNull { it.key }
                 ?.value
+        }
+
+    /**
+     * The `dev` build this version's IDE branch was cut from; worked out by looking at IDE versions
+     * from the same baseline, and finding the latest non-ij version
+     */
+    public val KotlinToolingVersion.ideBranchPoint: KotlinToolingVersion?
+        get() {
+            return if (!isIdeBuild) this
+            else
+                BUILT_IN_COMPILER_VERSION_ALIASES.filterValues { it == this }
+                    .keys
+                    .minOrNull()
+                    ?.ideBranchPoint
         }
 
     // Known tags-to-real version mappings for IDE builds.

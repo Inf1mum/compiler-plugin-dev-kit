@@ -167,7 +167,7 @@ class IncludedBuildsByPathTest : AbstractGradleProject() {
                             |    dependsOn(gradle.includedBuild("b").task(":$PROBE_TASK"))
                             |}
                             """
-                                .trimMargin()
+                                .trimMargin(),
                         )
                 }
                 .withSiblingBuild("b") {
@@ -229,7 +229,7 @@ class IncludedBuildsByPathTest : AbstractGradleProject() {
                             |    }
                             |}
                             """
-                                .trimMargin()
+                                .trimMargin(),
                         )
                 }
                 .withSubproject("lib") {
@@ -238,7 +238,7 @@ class IncludedBuildsByPathTest : AbstractGradleProject() {
                             """
                             |tasks.register("installForFunctionalTest") {}
                             """
-                                .trimMargin()
+                                .trimMargin(),
                         )
                     }
                 }
@@ -278,7 +278,7 @@ class IncludedBuildsByPathTest : AbstractGradleProject() {
                             Dependency(
                                 "classpath",
                                 "$DEVKIT_GROUP:plugins:$PLUGIN_UNDER_TEST_VERSION",
-                            )
+                            ),
                         ),
                     )
                 withKotlin(
@@ -302,7 +302,7 @@ class IncludedBuildsByPathTest : AbstractGradleProject() {
                         }
                     }
                     $$additions
-                    """
+                    """,
                 )
             }
             .build()

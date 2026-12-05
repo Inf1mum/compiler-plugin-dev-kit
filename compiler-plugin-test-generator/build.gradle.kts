@@ -19,8 +19,8 @@ val kotlinVersionsFile = objects.fileProperty()
 
 kotlinVersionsFile.set(
     rootDir.resolve(
-        "plugins/src/main/resources/META-INF/org/jetbrains/kotlin/compiler/plugin/devkit/kotlin-versions.txt"
-    )
+        "plugins/src/main/resources/META-INF/org/jetbrains/kotlin/compiler/plugin/devkit/kotlin-versions.txt",
+    ),
 )
 
 val generatorKotlinVersion =

@@ -56,11 +56,11 @@ pluginDevKit {
         }
         splitDev(2, 4, 20)
         splitDev(2, 3, 20)
+        val firOnlyJsVersion = KotlinToolingVersion("2.3.20-dev-6046")
         groupVersionsCli("preFirOnlyJs") {
-            it.toKotlinVersion() >= KotlinVersion(2, 3) &&
-                it.toKotlinVersion() < KotlinVersion(2, 3, 20)
+            it.toKotlinVersion() >= KotlinVersion(2, 3) && it < firOnlyJsVersion
         }
-        groupVersionsCli("postFirOnlyJs") { it.toKotlinVersion() >= KotlinVersion(2, 3, 20) }
+        groupVersionsCli("postFirOnlyJs") { it >= firOnlyJsVersion }
 
         splitDev(2, 3)
         split(KotlinToolingVersion("2.2.20-RC"), "DisableGeneratedFirTags")

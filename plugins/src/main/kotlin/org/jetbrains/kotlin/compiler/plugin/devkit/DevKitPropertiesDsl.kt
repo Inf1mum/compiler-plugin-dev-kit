@@ -199,7 +199,7 @@ internal constructor(final override val project: Project, targetClass: KClass<Ta
     )
     public val pluginPackage: Property<String> =
         objects.property(
-            gradleProperty(PLUGIN_PACKAGE_PROPERTY).orElse(provider { project.group.toString() })
+            gradleProperty(PLUGIN_PACKAGE_PROPERTY).orElse(provider { project.group.toString() }),
         )
 
     /** Defaults to [PLUGIN_ID_PROPERTY], else [pluginPackage] */
@@ -214,7 +214,7 @@ internal constructor(final override val project: Project, targetClass: KClass<Ta
      */
     public val generatedClassesPackage: Property<String> =
         objects.property<String>(
-            gradleProperty(GENERATED_CLASSES_PACKAGE_PROPERTY).orElse(pluginId)
+            gradleProperty(GENERATED_CLASSES_PACKAGE_PROPERTY).orElse(pluginId),
         )
 
     /**
@@ -272,7 +272,7 @@ internal constructor(final override val project: Project, targetClass: KClass<Ta
         defaultTestTarget.convention(
             gradleProperty(DEFAULT_TEST_VERSION_PROPERTY).orNull?.let(::testAgainst)
                 ?: testAgainst.findByName(kotlinToolingVersion.versionName)
-                ?: testAgainst.last()
+                ?: testAgainst.last(),
         )
     }
 

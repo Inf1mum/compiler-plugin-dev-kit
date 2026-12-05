@@ -104,6 +104,8 @@ registered version.
 `pre240`. `splitDev` compares base versions, so `splitDev(2, 4, 0)` puts them on the `post` side. `splitDev(2, 4, 0)`
 creates `pre24DevMain` and `post24DevMain`, and `splitDev(2, 3, 20)` creates `pre2320DevMain` and `post2320DevMain`.
 When the change happened in a dev iteration, split at that exact dev version: `split("2.4.0-dev-599")`.
+[Find the first `dev` build that contains a commit](#find-the-first-dev-build-that-contains-a-commit) explains how to
+find that version.
 
 `groupVersions("name") { condition }` groups only the versions that match. `groupVersionsCli` does the same for CLI
 targets only. Both serve as useful primitives if `split` isn't granular enough
@@ -121,6 +123,40 @@ When the API you use doesn't exist in an old version:
 1. In the IDE, go to the definition of the API and note the file that declares it.
 2. Open that file in the [JetBrains/kotlin repository](https://github.com/JetBrains/kotlin) and read its history. The
    commit that made the change usually states the reason, and its diff shows how the other call sites adapted.
+
+When the change happened in a `dev` iteration, continue with
+[Find the first `dev` build that contains a commit](#find-the-first-dev-build-that-contains-a-commit) to get the version
+to split at.
+
+## Find the first `dev` build that contains a commit
+
+The
+[JetBrains/kotlin repository](https://github.com/JetBrains/kotlin) tags every `dev` build as `build-<version>`, for
+example `build-2.5.20-dev-6233`. Each tag points to the commit that the build was cut from.
+
+Don't pick the build by its date. The commit date can be days before the commit reached `master`, and the build numbers
+don't map to dates.
+
+1. List the build tags around the change, sorted by build number:
+
+    ```sh
+    git ls-remote --tags https://github.com/JetBrains/kotlin.git "refs/tags/build-2.5.20-dev-*" |
+        grep -v '\^{}' | awk -F/ '{print $NF}' | sort -t- -k4 -n
+    ```
+
+   Narrow the glob when you know an approximate build number.
+
+2. Check whether one tag contains the commit. The compare API reports `identical` or `ahead` when the tag contains the
+   commit, and `behind` when it doesn't:
+
+    ```sh
+    gh api "repos/JetBrains/kotlin/compare/<commit>...<tag>" --jq .status
+    ```
+
+   `<commit>` is the full SHA of the commit. `<tag>` is the full tag name, for example `build-2.5.20-dev-6233`. An
+   answer of `diverged` means that the commit isn't on the `master` line.
+
+3. Binary-search the sorted tags for the first answer of `identical` or `ahead`.
 
 ## Version-specific test data
 

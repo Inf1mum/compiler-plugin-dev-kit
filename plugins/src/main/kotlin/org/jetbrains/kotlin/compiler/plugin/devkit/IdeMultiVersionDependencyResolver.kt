@@ -34,7 +34,7 @@ import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
 internal const val IDE_SOURCE_SETS_USAGE = "devkit-ide-source-sets"
 
 private fun KotlinSourceSet.selectCompilation(
-    preferredVersionForIdeImport: KotlinToolingVersion?
+    preferredVersionForIdeImport: KotlinToolingVersion?,
 ): KotlinCompilation<*>? {
     this as AbstractKotlinSourceSet
     if (preferredVersionForIdeImport != null)
@@ -47,7 +47,7 @@ private fun KotlinSourceSet.selectCompilation(
 }
 
 private class IdeMultiVersionBinaryDependencyResolver(
-    private val resolver: IdeBinaryDependencyResolver
+    private val resolver: IdeBinaryDependencyResolver,
 ) : IdeDependencyResolver {
     constructor(
         binaryType: String = IdeaKotlinBinaryDependency.KOTLIN_COMPILE_BINARY_TYPE,
@@ -64,7 +64,7 @@ private class IdeMultiVersionBinaryDependencyResolver(
                 val artifact = it.gradleArtifact ?: return@map it
                 val version =
                     coordinates.attributes[KotlinCompilerVersion.attribute.name].takeUnless(
-                        KotlinCompilerVersion.NO_VERSION::equals
+                        KotlinCompilerVersion.NO_VERSION::equals,
                     ) ?: return@map it
                 /**
                  * Without disambiguation by [version] IDE incorrectly creates one Library per GAV
@@ -76,8 +76,8 @@ private class IdeMultiVersionBinaryDependencyResolver(
                     it.copy(
                         coordinates =
                             coordinates.copy(
-                                sourceSetName = KotlinToolingVersion(version).versionName
-                            )
+                                sourceSetName = KotlinToolingVersion(version).versionName,
+                            ),
                     )
                 } else it
             }
@@ -134,14 +134,14 @@ private class IdeMultiVersionProjectDependencyResolver(
 
 context(_: HasProject)
 internal fun IdeMultiVersionCompilationBinaryDependencyResolver(
-    preferredVersionForIdeImport: Provider<out KotlinToolingVersion>
+    preferredVersionForIdeImport: Provider<out KotlinToolingVersion>,
 ): IdeDependencyResolver =
     IdeMultiVersionBinaryDependencyResolver(
         artifactResolutionStrategy =
             ArtifactResolutionStrategy.Compilation(
                 compilationSelector = { it.selectCompilation(preferredVersionForIdeImport.orNull) },
                 componentFilter = { it !is ProjectComponentIdentifier },
-            )
+            ),
     )
 
 context(_: HasProject)

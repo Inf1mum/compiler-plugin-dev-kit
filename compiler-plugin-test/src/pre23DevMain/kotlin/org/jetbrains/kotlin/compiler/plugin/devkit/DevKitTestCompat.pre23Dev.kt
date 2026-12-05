@@ -2,7 +2,7 @@ package org.jetbrains.kotlin.compiler.plugin.devkit
 
 import org.jetbrains.kotlin.compiler.plugin.devkit.handlers.BackportedFirDumpHandler
 import org.jetbrains.kotlin.test.WrappedException
-import org.jetbrains.kotlin.test.backend.handlers.NoFir2IrCompilationErrorsHandler
+import org.jetbrains.kotlin.test.backend.handlers.NoIrCompilationErrorsHandler
 import org.jetbrains.kotlin.test.backend.ir.IrBackendInput
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
 import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
@@ -24,7 +24,7 @@ public object DisableFirDumpHandlerDirectives : SimpleDirectivesContainer() {
             It could be useful, for example, if there are JVM and JS tests configured, and dumps between are
             slightly different due to differences in stdlib actualization.
         """
-                    .trimIndent()
+                    .trimIndent(),
         )
 }
 
@@ -43,7 +43,7 @@ public class TagsGeneratorCheckerCompat(testServices: TestServices) :
     public val underlying: TagsGeneratorChecker = TagsGeneratorChecker(testServices)
 
     override fun suppressIfNeeded(
-        failedAssertions: List<WrappedException>
+        failedAssertions: List<WrappedException>,
     ): List<WrappedException> = underlying.suppressIfNeeded(failedAssertions)
 
     override val order: Order
@@ -61,6 +61,15 @@ public class TagsGeneratorCheckerCompat(testServices: TestServices) :
     }
 }
 
+@Deprecated(
+    "Use the real NoIrCompilationErrorsHandler instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "NoIrCompilationErrorsHandler(testServices)",
+            "org.jetbrains.kotlin.test.backend.handlers.NoIrCompilationErrorsHandler",
+        ),
+)
 public actual fun NoIrCompilationErrorsHandlerCompat(
-    testServices: TestServices
-): BackendInputHandler<IrBackendInput> = NoFir2IrCompilationErrorsHandler(testServices)
+    testServices: TestServices,
+): BackendInputHandler<IrBackendInput> = NoIrCompilationErrorsHandler(testServices)

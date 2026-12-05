@@ -6,8 +6,8 @@
 package org.jetbrains.kotlin.compiler.plugin.devkit.runners
 
 import org.jetbrains.kotlin.compiler.plugin.devkit.backendTestPhase
-import org.jetbrains.kotlin.compiler.plugin.devkit.libraryProviderCtor
 import org.jetbrains.kotlin.compiler.plugin.devkit.useFailureSuppressorsCompat
+import org.jetbrains.kotlin.js.test.runners.commonConfigurationForJsTest
 import org.jetbrains.kotlin.test.FirParser
 import org.jetbrains.kotlin.test.TargetBackend
 import org.jetbrains.kotlin.test.backend.BlackBoxCodegenSuppressor
@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.test.directives.DiagnosticsDirectives.DIAGNOSTICS
 import org.jetbrains.kotlin.test.directives.TestPhaseDirectives
 import org.jetbrains.kotlin.test.directives.configureFirParser
 import org.jetbrains.kotlin.test.frontend.fir.FirFailingTestSuppressor
+import org.jetbrains.kotlin.test.services.LibraryProvider
 import org.jetbrains.kotlin.test.services.PhasedPipelineChecker
 
 public abstract class BackportedJsDiagnosticTestBase(
@@ -40,7 +41,7 @@ public abstract class BackportedJsDiagnosticTestBase(
                 DIAGNOSTICS with DEFAULT_UNUSED_DIAGNOSTICS.map { "-$it" }
             }
 
-            commonConfigurationForJsTestCompat()
+            commonConfigurationForJsTest()
             configureFirParser(parser)
 
             setupHandlersForDiagnosticTest()
@@ -60,7 +61,7 @@ public abstract class BackportedJsDiagnosticTestBase(
                 ::FirFailingTestSuppressor,
             )
             enableMetaInfoHandler()
-            libraryProviderCtor?.let(::useAdditionalService)
+            useAdditionalService(::LibraryProvider)
         },
         *config,
     )

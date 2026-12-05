@@ -1,3 +1,6 @@
+import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
+import org.jetbrains.kotlin.tooling.core.toKotlinVersion
+
 plugins {
     kotlin("multiplatform")
     pluginDevKit("compiler-library")
@@ -30,12 +33,33 @@ pluginDevKit {
     }
 
     versionHierarchy {
+        pre("2.5.20-dev-3434", "preJvmCodegenDirectives")
+        post("2.5.0-dev-5676", "postLibraryProviderRemoval")
+        pre("2.4.20-dev-5744", "preTestInfrastructureException")
+        pre("2.4.20-dev-2793", "preFirDistinctSourceElementsHandler")
+        pre("2.4.20-dev-1633", "preTestFailureSuppressor")
+        pre("2.4.20-dev-65", "preSetupJvmPipelineSteps")
         splitDev(2, 4, 20, "NonGroupingStageTestConfigurationBuilder")
         preDev(2, 4, "preNonGroupingPhaseTestConfigurationBuilder")
+
+        pre("2.3.0-dev-5812", "preNoIrCompilationErrorsHandler")
 
         pre("2.2.20-dev-5747", "preTagsGeneratorChecker")
         pre("2.2.20-dev-5541", "preFirInferenceLogger")
         pre("2.2.20-dev-5430", "preBaselessSpecHelpersSourceFilesProvider")
         pre("2.2.0-Beta1", "preTestPhase")
+
+        groupVersionsCli("preFirOnlyJs") {
+            it.toKotlinVersion() >= KotlinVersion(2, 3) &&
+                it < KotlinToolingVersion("2.3.20-dev-6046")
+        }
+    }
+}
+
+kotlin {
+    sourceSets {
+        named("preTestFailureSuppressorMain") {
+            dependsOn(getByName("preTestInfrastructureExceptionMain"))
+        }
     }
 }

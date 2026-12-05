@@ -13,7 +13,6 @@ import org.gradle.api.internal.artifacts.dependencies.DefaultMutableVersionConst
 import org.gradle.internal.component.external.model.DefaultModuleComponentSelector
 import org.gradle.kotlin.dsl.exclude
 import org.gradle.kotlin.dsl.named
-import org.jetbrains.kotlin.compiler.plugin.devkit.CompilerVersionAliases.ideBranchPoint
 import org.jetbrains.kotlin.compiler.plugin.devkit.KnownVersions.kotlinModuleMappings
 import org.jetbrains.kotlin.compiler.plugin.devkit.KotlinCompilerVersion.Companion.noVersion
 import org.jetbrains.kotlin.gradle.plugin.HasProject
@@ -22,21 +21,6 @@ import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
 
 private val KotlinToolingVersion.capitalizedVersionName
     get() = "K$baseVersionName"
-
-/**
- * The `dev` build this version's IDE branch was cut from, as closely as the recorded IDE builds pin
- * it down: what the newest IDE build of the same baseline shipped before that line moved onto `-ij`
- * builds. Null when no recorded build of the baseline predates the branch.
- */
-internal val KotlinToolingVersion.ideBranchPoint: KotlinToolingVersion?
-    get() {
-        return if (!isIdeBuild) this
-        else
-            CompilerVersionAliases.BUILT_IN_COMPILER_VERSION_ALIASES.filterValues { it == this }
-                .keys
-                .minOrNull()
-                ?.ideBranchPoint
-    }
 
 context(_: HasProject)
 internal fun NamedDomainObjectProvider<out Configuration>.withKotlinVersion(
@@ -92,7 +76,7 @@ private fun DependencySubstitution.useModule(
             DefaultMutableVersionConstraint(version).apply { strictly(version) },
             requested.attributes,
             requested.capabilitySelectors,
-        )
+        ),
     )
 
 internal fun KotlinCompilation<*>.forceKotlinVersion(

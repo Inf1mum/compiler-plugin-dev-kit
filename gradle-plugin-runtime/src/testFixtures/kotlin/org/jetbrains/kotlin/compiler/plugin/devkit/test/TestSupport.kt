@@ -103,7 +103,7 @@ public fun File.resolveSafe(relative: String): File {
     return resolve(relative).apply {
         if (!exists()) {
             fail(
-                "Could not find $relative in $dir. Files are:\n${dir.walkTopDown().filter { it.isFile }.joinToString("\n")}"
+                "Could not find $relative in $dir. Files are:\n${dir.walkTopDown().filter { it.isFile }.joinToString("\n")}",
             )
         }
     }

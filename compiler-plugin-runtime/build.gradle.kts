@@ -35,21 +35,40 @@ pluginDevKit {
         testAgainst(it, forIde = false)
     }
     versionHierarchy {
-        post("2.5.0-dev-5651", "postFakeElementMember")
-        groupVersions("preFakeElementMember") {
-            it.toKotlinVersion() >= KotlinVersion(2, 3) &&
-                it < KotlinToolingVersion("2.5.0-dev-5651")
-        }
-        split("2.4.20-dev-2793", "PluginGeneratedCustom")
-        splitDev(2, 3, "KtSourceElementOffsetStrategy")
-    }
-}
+        split("2.5.20-dev-5653", "DiagnosticFactoryPsiType")
 
-kotlin.sourceSets {
-    named("preFakeElementMemberMain") {
-        dependsOn(getByName("postKtSourceElementOffsetStrategyMain"))
-    }
-    named("postFakeElementMemberMain") {
-        dependsOn(getByName("postKtSourceElementOffsetStrategyMain"))
+        val irDiagnosticReporterAtWithoutSourceElementVersion =
+            KotlinToolingVersion("2.5.0-dev-6921")
+        val irDiagnosticReporterAtVersion = KotlinToolingVersion("2.5.0-dev-9346")
+        pre(irDiagnosticReporterAtWithoutSourceElementVersion, "preIrDiagnosticReporterAt")
+        groupVersions("irDiagnosticReporterAtWithoutSourceElement") {
+            it in
+                irDiagnosticReporterAtWithoutSourceElementVersion..<irDiagnosticReporterAtVersion ||
+                it == KotlinToolingVersion("2.5.0-Beta1")
+        }
+        groupVersions("postIrDiagnosticReporterAt") {
+            it >= irDiagnosticReporterAtVersion && it != KotlinToolingVersion("2.5.0-Beta1")
+        }
+
+        val fakeElementMember = KotlinToolingVersion("2.5.0-dev-5651")
+        val ktSourceElementOffsetStrategy = KotlinToolingVersion("2.3.0-dev-183")
+        post(fakeElementMember, "postFakeElementMember")
+        groupVersions("preFakeElementMember") {
+            it in ktSourceElementOffsetStrategy..<fakeElementMember
+        }
+        pre(ktSourceElementOffsetStrategy, "preKtSourceElementOffsetStrategy")
+
+        split("2.5.0-dev-1109", "ConeTypeParameterRefactor")
+        split("2.4.20-dev-2793", "PluginGeneratedCustom")
+
+        val hasWarningsForWErrorVersion = KotlinToolingVersion("2.4.0-dev-4697")
+        val hasErrorsVersion = KotlinVersion(2, 3, 20)
+        post(hasWarningsForWErrorVersion, "postHasWarningsForWError")
+        groupVersions("preHasWarningsForWError") {
+            it < hasWarningsForWErrorVersion && it.toKotlinVersion() >= hasErrorsVersion
+        }
+        pre("2.3.20-dev-1309", "preHasErrors")
+
+        split("2.3.20-dev-5117", "DeclarationFinder")
     }
 }

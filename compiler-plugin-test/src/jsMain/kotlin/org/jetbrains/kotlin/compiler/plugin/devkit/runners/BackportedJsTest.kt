@@ -8,6 +8,7 @@ package org.jetbrains.kotlin.compiler.plugin.devkit.runners
 import org.jetbrains.kotlin.compiler.plugin.devkit.handlers.BackportedFirDumpHandler
 import org.jetbrains.kotlin.compiler.plugin.devkit.handlers.BackportedIrTextDumpHandler
 import org.jetbrains.kotlin.js.test.handlers.JsIrRecompiledArtifactsIdentityHandler
+import org.jetbrains.kotlin.js.test.runners.setUpDefaultDirectivesForJsBoxTest
 import org.jetbrains.kotlin.test.FirParser
 import org.jetbrains.kotlin.test.TargetBackend
 import org.jetbrains.kotlin.test.backend.handlers.IrPrettyKotlinDumpHandler
@@ -34,7 +35,7 @@ public open class BackportedJsTest(
     DevKitTest(
         createJsBoxTestDelegate(targetBackend, pathToTestDir, testGroupOutputDirPrefix),
         {
-            setUpDefaultDirectivesForJsBoxTestCompat(parser)
+            setUpDefaultDirectivesForJsBoxTest(parser)
             defaultDirectives {
                 +CHECK_SAME_ABI_AFTER_INLINING
             }
@@ -49,14 +50,14 @@ public open class BackportedJsTest(
             setupIrTextDumpHandlers()
             configureJsArtifactsHandlersStep {
                 useHandlers(
-                    ::JsIrRecompiledArtifactsIdentityHandler
+                    ::JsIrRecompiledArtifactsIdentityHandler,
                     // CHANGED: doesn't seem relevant for plugin devs. Added in 2.4.20-Beta2
                     // ::JsSizeHandler,
                 )
             }
 
             forTestsMatching(
-                "${JsEnvironmentConfigurator.TEST_DATA_DIR_PATH}/box/closure/inlineAnonymousFunctions/*"
+                "${JsEnvironmentConfigurator.TEST_DATA_DIR_PATH}/box/closure/inlineAnonymousFunctions/*",
             ) {
                 defaultDirectives {
                     +JsEnvironmentConfigurationDirectives.GENERATE_INLINE_ANONYMOUS_FUNCTIONS

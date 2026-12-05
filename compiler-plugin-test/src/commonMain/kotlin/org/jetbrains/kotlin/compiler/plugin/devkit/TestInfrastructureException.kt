@@ -6,6 +6,8 @@ package org.jetbrains.kotlin.compiler.plugin.devkit
 
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
+import org.jetbrains.kotlin.test.checkTestInfrastructure
+import org.jetbrains.kotlin.test.testInfraError
 
 /**
  * Throws a [TestInfrastructureException] if [value] is `false`.
@@ -14,13 +16,27 @@ import kotlin.contracts.contract
  * be masked by failure suppressors (see [TestInfrastructureException]).
  */
 @OptIn(ExperimentalContracts::class)
+@Deprecated(
+    "Use real checkTestInfrastructure instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "checkTestInfrastructure(value, lazyMessage)",
+            "org.jetbrains.kotlin.test.checkTestInfrastructure",
+        ),
+)
 public inline fun checkTestInfrastructure(value: Boolean, lazyMessage: () -> String) {
-    contract {
-        returns() implies value
-    }
-    if (!value) {
-        testInfraError(lazyMessage())
-    }
+    contract { returns() implies value }
+    checkTestInfrastructure(value, lazyMessage)
 }
 
-public fun testInfraError(message: String): Nothing = throw TestInfrastructureException(message)
+@Deprecated(
+    "Use real testInfraError instead",
+    level = DeprecationLevel.WARNING,
+    replaceWith =
+        ReplaceWith(
+            "testInfraError(message)",
+            "org.jetbrains.kotlin.test.testInfraError",
+        ),
+)
+public fun testInfraError(message: String): Nothing = testInfraError(message)

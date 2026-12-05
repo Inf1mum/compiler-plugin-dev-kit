@@ -47,13 +47,13 @@ internal fun wireJavaSources(compilation: DevKitCompilation) {
 
     // Configure proper outputs for SourceSet
     (javaSourceSet.output.classesDirs as? ConfigurableFileCollection)?.from(
-        compilation.output.classesDirs.minus(javaClasses)
+        compilation.output.classesDirs.minus(javaClasses),
     )
 
     javaSourceSet.output.setResourcesDir(
         java.util.concurrent.Callable {
             @Suppress("DEPRECATION_ERROR") compilation.output.resourcesDirProvider
-        }
+        },
     )
 }
 

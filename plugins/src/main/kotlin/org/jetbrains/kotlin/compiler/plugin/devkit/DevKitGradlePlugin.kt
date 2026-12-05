@@ -140,7 +140,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                     ProjectOrGav.External(dep.group, dep.name, dep.version)
                 }
                 else -> ProjectOrGav.Sibling(siblingNameOrGav)
-            }
+            },
         )
     }
 
@@ -193,7 +193,7 @@ public open class GradlePluginConfigExtension(project: Project) :
             .from(
                 companionKlibViews.map { view ->
                     view.incoming.artifactView { lenient(true) }.files
-                }
+                },
             )
 
     /**
@@ -238,7 +238,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                                 |Included build ${id.build.buildPath} not found,
                                 |so $projectPath can't be installed for functional tests automatically
                                 """
-                                    .trimMargin()
+                                    .trimMargin(),
                             )
                     build to projectPath
                 }
@@ -270,7 +270,7 @@ public open class GradlePluginConfigExtension(project: Project) :
 
     override fun companionLibrary(project: Project, group: Any?, version: Any?) {
         companionLibraries.add(
-            siblingDependencyGav(project.isolated.name, group?.toString(), version?.toString())
+            siblingDependencyGav(project.isolated.name, group?.toString(), version?.toString()),
         )
         functionalTestProject(project)
         dependencies { companionLibrariesClasspath(project(project.isolated.path)) }
@@ -338,7 +338,7 @@ public open class GradlePluginConfigExtension(project: Project) :
             provider {
                 companionLibraryKlibs.files.mapNotNull(::klibCompilerVersion).maxOrNull()
                     ?: testAgainst.minOf { it.version }
-            }
+            },
         )
 
     private fun configureDependencies() = dependencies {
@@ -351,14 +351,14 @@ public open class GradlePluginConfigExtension(project: Project) :
                         "${plugin.group}:${plugin.artifact}${plugin.version?.let { ":$it" }.orEmpty()}"
                     is LocalProject -> project(plugin.isolated.path)
                 }
-            }
+            },
         )
 
         main.apiConfigurationName(
-            addRuntimeDependency.ifTrue { "$DEV_KIT_GROUP:gradle-plugin-runtime:$DEV_KIT_VERSION" }
+            addRuntimeDependency.ifTrue { "$DEV_KIT_GROUP:gradle-plugin-runtime:$DEV_KIT_VERSION" },
         )
         functionalTest.implementationConfigurationName(
-            testFixtures("$DEV_KIT_GROUP:gradle-plugin-runtime:$DEV_KIT_VERSION")
+            testFixtures("$DEV_KIT_GROUP:gradle-plugin-runtime:$DEV_KIT_VERSION"),
         )
     }
 
@@ -391,7 +391,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                 +NestedArgumentProvider(
                     functionalTestTask.jvmArgumentProviders.filter {
                         it.javaClass.simpleName == REPO_AND_VERSION_ARGUMENT_PROVIDER
-                    }
+                    },
                 )
                 +OptionalStringSystemPropertyArgumentProvider(
                     INCLUDED_BUILD_REPOS_SYSTEM_PROPERTY,
@@ -457,7 +457,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                     detected.map { (build, projectPath) ->
                         build.task(projectPath.child(INSTALL_FOR_FUNCTIONAL_TEST).asString())
                     }
-                }
+                },
             )
         }
 
@@ -483,7 +483,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                                     |)
                                 """
                                     .trimMargin()
-                            }
+                            },
                         )
                     }
                 val companionLibraryCoordinates =
@@ -492,7 +492,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                         expression(
                             companionLibraries.map { library ->
                                 library.joinToString(", ", "listOf(", ")") { "\"$it\"" }
-                            }
+                            },
                         )
                     }
                 buildConfigField("PLUGIN_INFO") {
@@ -501,7 +501,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                             if (addRuntimeDependency()) "$DEV_KIT_GROUP.DevKitPluginInfo"
                             else "kotlin.Nothing"
                         }
-                            .map { BuildConfigType(it) }
+                            .map { BuildConfigType(it) },
                     )
                     expression(
                         provider {
@@ -520,7 +520,7 @@ public open class GradlePluginConfigExtension(project: Project) :
                                     .trimMargin()
                             else ""
                         }
-                            .filter { it.isNotEmpty() }
+                            .filter { it.isNotEmpty() },
                     )
                 }
             }

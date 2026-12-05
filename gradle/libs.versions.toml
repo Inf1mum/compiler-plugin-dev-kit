@@ -1,17 +1,17 @@
 [versions]
 # The dev kit's own coordinates; the only place they exist, since all three builds read this file.
 devkit-group = "org.jetbrains.kotlin.compiler.plugin.devkit"
-devkit-version = "0.1.1-SNAPSHOT"
+devkit-version = "0.2.1-SNAPSHOT"
 # https://github.com/JetBrains/kotlin
 kotlin = "2.4.10"
 animal-sniffer = "2.0.1"
 buildconfig = "6.0.10"
 gradle = "9.2.0"
-ktfmt = "0.64"
+ktfmt = "0.65.1"
 node-gradle = "7.0.2"
 plugin-publish = "2.2.1"
 publish = "0.37.0"
-spotless = "8.8.0"
+spotless = "8.12.0"
 tapmoc = "0.4.2"
 testkit-plugin = "0.19"
 testkit-support = "0.30"

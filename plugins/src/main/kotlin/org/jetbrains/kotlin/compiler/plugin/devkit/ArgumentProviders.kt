@@ -90,7 +90,7 @@ internal class OptionalStringSystemPropertyArgumentProvider(
 }
 
 internal class NestedArgumentProvider(
-    @Nested val providers: Iterable<CommandLineArgumentProvider>
+    @Nested val providers: Iterable<CommandLineArgumentProvider>,
 ) : CommandLineArgumentProvider {
     override fun asArguments() = providers.flatMap { it.asArguments() }
 }
@@ -109,7 +109,7 @@ internal class NestedSystemPropertyArgumentProvider(
 ) : CommandLineArgumentProviderFlatMap {
     override fun asArguments() =
         listOf(
-            "-D$propName=${properties.get().flatMap { it.asArguments() }.joinToString(delimiter)}"
+            "-D$propName=${properties.get().flatMap { it.asArguments() }.joinToString(delimiter)}",
         )
 }
 

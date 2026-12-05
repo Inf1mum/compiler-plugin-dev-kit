@@ -1,0 +1,5 @@
+package org.jetbrains.kotlin.compiler.plugin.devkit
+
+import org.jetbrains.kotlin.diagnostics.KtDiagnosticReporterWithContext
+
+public typealias IrDiagnosticContext = KtDiagnosticReporterWithContext.DiagnosticContextImpl
